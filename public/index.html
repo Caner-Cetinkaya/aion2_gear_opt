@@ -78,8 +78,8 @@ ul.lines li img{width:16px;height:16px;border-radius:4px}
 .editor .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .editor input,.editor textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
 .editor textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
-aside{position:sticky;top:84px;display:grid;gap:14px}
-@media(max-width:1000px){aside{position:static;order:-1}}
+aside{position:sticky;top:84px;display:grid;gap:14px;align-content:start;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3a3a50 transparent}
+@media(max-width:1000px){aside{position:static;order:-1;max-height:none;overflow:visible}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .panel h2{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .panel h2 .n{font:600 12px Inter,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:1px 8px}
