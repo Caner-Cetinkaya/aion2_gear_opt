@@ -7,24 +7,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c1114;--bg2:#111a1e;--card:#151f24;--card2:#1b272d;--line:#25343b;--ink:#e7f0ef;--mute:#8fa3a4;--acc:#3ad1c2;--acc2:#1f8f86;--good:#46d18a;--warn:#f2b33d;--bad:#ff6b5e;--r:14px}
+:root{color-scheme:dark;--bg:#09090d;--bg2:#101016;--card:#14141c;--card2:#1c1c27;--line:#262634;--ink:#ecebf4;--mute:#8d8ba3;--acc:#8f7cff;--acc2:#5b4bd1;--good:#46d18a;--warn:#f2b33d;--bad:#ff6b5e;--r:14px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#123438 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(900px 420px at 15% -5%,#221a45 0,transparent 60%),radial-gradient(700px 380px at 95% 0,#2a1630 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
-header{position:sticky;top:0;z-index:5;background:rgba(12,17,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:rgba(9,9,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;font:600 18px Sora,sans-serif;white-space:nowrap}
-.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#6f7bff);display:block}
+.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ffb547,#8f7cff);display:block}
 form.search{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-end}
 .in{background:var(--bg2);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:0 12px;font-size:15px}
-.in:hover{border-color:#35484f}
+.in:hover{border-color:#3a3a50}
 #iname{flex:1 1 180px;max-width:260px}
 .btn{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:600}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#04201d}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.ghost{background:transparent}
 .btn:hover{filter:brightness(1.1)}
 .hits{display:grid;gap:6px;padding:0 0 12px}
@@ -42,36 +42,37 @@ form.search{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-end}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pills{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px}
 .pills button{border:0;background:transparent;border-radius:9px;min-height:36px;padding:0 12px;color:var(--mute);font-weight:500}
-.pills button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px #35484f}
-.pills.mode button[aria-pressed=true]{background:var(--acc);color:#04201d;box-shadow:none}
+.pills button[aria-pressed=true]{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px #3a3a50}
+.pills.mode button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:none}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;padding-bottom:40px}
 @media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}}
 .group h2{font-size:13px;letter-spacing:.02em;color:var(--mute);font-weight:600;margin:18px 0 10px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.item{background:linear-gradient(180deg,var(--card),#121b1f);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;transition:border-color .2s}
-.item.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc2),0 10px 30px -12px rgba(58,209,194,.35)}
+.item{background:linear-gradient(180deg,var(--card),#111118);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;transition:border-color .2s}
+.item.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc2),0 10px 30px -12px rgba(143,124,255,.35)}
 .ih{display:flex;gap:12px;align-items:center}
-.ico{position:relative;width:52px;height:52px;flex:none;border-radius:12px;background:#0b1316;border:2px solid var(--g,#445);display:grid;place-items:center;overflow:hidden}
+.ico{position:relative;width:52px;height:52px;flex:none;border-radius:12px;background:#0c0c12;border:2px solid var(--g,#445);display:grid;place-items:center;overflow:hidden}
 .ico img{width:100%;height:100%;object-fit:cover}
 .ico .ph{font:700 18px Sora,sans-serif;color:var(--g)}
 .lv{position:absolute;right:-1px;bottom:-1px;background:#000c;color:#fff;font:700 11px Inter,sans-serif;padding:1px 5px;border-top-left-radius:8px}
 .nm b{display:block;font-weight:600;color:var(--g,var(--ink));line-height:1.25}
 .nm span{font-size:12.5px;color:var(--mute)}
-.ih .ed{margin-left:auto;align-self:flex-start;border:0;background:transparent;color:var(--mute);font-size:13px;padding:4px 6px;border-radius:6px}
-.ih .ed:hover{color:var(--ink);background:var(--card2)}
+.nm .ed{border:0;background:transparent;color:var(--acc);font-size:12.5px;padding:0;text-decoration:underline;text-underline-offset:2px}
+.ih .tier{margin-left:auto}
+.nm{flex:1}
 .meters{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:12px;color:var(--mute)}
-.m{height:6px;border-radius:9px;background:#0b1316;overflow:hidden}.m i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.m{height:6px;border-radius:9px;background:#0c0c12;overflow:hidden}.m i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
 .m.b i{background:linear-gradient(90deg,#8a6a1f,var(--warn))}
 .meters em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 ul.lines{list-style:none;margin:0;padding:0;display:grid;gap:3px}
-ul.lines li{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:4px 8px;border-radius:8px;background:#0f181c}
+ul.lines li{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:4px 8px;border-radius:8px;background:#0f0f16}
 ul.lines li .d{width:7px;height:7px;border-radius:50%;background:var(--mute);flex:none}
 ul.lines li.ok .d{background:var(--good)}ul.lines li.rr .d{background:var(--warn)}ul.lines li.rr{box-shadow:inset 0 0 0 1px #5a4718}
 ul.lines li .v{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
 ul.lines li small{font-size:11px;color:var(--acc);border:1px solid var(--acc2);border-radius:6px;padding:0 4px}
 ul.lines li img{width:16px;height:16px;border-radius:4px}
 .stones{display:flex;flex-wrap:wrap;gap:4px}
-.stones span{font-size:11.5px;padding:2px 7px;border-radius:99px;background:#0f181c;border:1px solid var(--line);color:var(--mute)}
+.stones span{font-size:11.5px;padding:2px 7px;border-radius:99px;background:#0f0f16;border:1px solid var(--line);color:var(--mute)}
 .stones span b{font-weight:600;color:var(--sg,var(--ink))}
 .editor{display:grid;gap:8px;font-size:13px;color:var(--mute)}
 .editor .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -81,10 +82,10 @@ aside{position:sticky;top:84px;display:grid;gap:14px}
 @media(max-width:1000px){aside{position:static;order:-1}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .panel h2{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.panel h2 .n{font:600 12px Inter,sans-serif;color:#04201d;background:var(--acc);border-radius:99px;padding:1px 8px}
+.panel h2 .n{font:600 12px Inter,sans-serif;color:#fff;background:var(--acc);border-radius:99px;padding:1px 8px}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px;border-radius:10px;background:#0f181c;cursor:pointer}
-ol.steps li:hover{background:#132126}
+ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px;border-radius:10px;background:#0f0f16;cursor:pointer}
+ol.steps li:hover{background:#1a1a26}
 ol.steps li .k{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px Sora,sans-serif;background:var(--card2);color:var(--acc)}
 ol.steps li b{font-weight:600}
 ol.steps li p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
@@ -92,13 +93,22 @@ ol.steps li p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
 .t-src{color:var(--good)}.t-der{color:var(--warn)}.t-asm{color:#ff9d6b}
 .empty{color:var(--mute);font-size:14px;margin:0}
 .notes{font-size:13.5px;color:var(--mute)}.notes p{margin:4px 0}
-.start{border:1px dashed #35484f;border-radius:var(--r);padding:28px;text-align:center;color:var(--mute)}
+.start{border:1px dashed #3a3a50;border-radius:var(--r);padding:28px;text-align:center;color:var(--mute)}
 .start h2{color:var(--ink);font-size:20px;margin-bottom:6px}
 details.more{border-top:1px solid var(--line);padding:18px 0}
 details.more summary{cursor:pointer;font:600 15px Sora,sans-serif}
 details.more p,details.more li{color:var(--mute);font-size:14px}
 #cfg{width:100%;min-height:320px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.45 ui-monospace,Consolas,monospace}
 #iraw{width:100%;min-height:160px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,Consolas,monospace}
+.tier{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px Sora,sans-serif;color:#120d00;background:var(--tc);box-shadow:0 0 18px -4px var(--tc)}
+.tier.sm{width:34px;height:34px;font-size:14px;border-radius:9px}
+.tier.big{width:88px;height:88px;font-size:38px;border-radius:22px}
+.t-Sp{--tc:linear-gradient(135deg,#ff8a3d,#ffd84d)}.t-S{--tc:#ffcf4a}.t-A{--tc:#b98aff}.t-B{--tc:#5ea4ff}.t-C{--tc:#57d39a}.t-D{--tc:#8a8899}.t-q{--tc:#3a3a4a}
+.t-Sp{box-shadow:0 0 22px -4px #ffb547}.t-S{box-shadow:0 0 18px -4px #ffcf4a}.t-A{box-shadow:0 0 18px -6px #b98aff}
+.bis{font:700 11px Inter,sans-serif;letter-spacing:.04em;color:#1a1200;background:linear-gradient(135deg,#ffd84d,#ff9a3d);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.score{display:flex;gap:16px;align-items:center}
+.score .pc{font:700 26px Sora,sans-serif}.score p{margin:0;color:var(--mute);font-size:13px}
+.parts{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mute)}.parts b{color:var(--ink);font-weight:600}
 a{color:var(--acc)}
 @media(max-width:640px){form.search{justify-content:stretch}#iname{max-width:none}.items{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}
@@ -124,6 +134,7 @@ a{color:var(--acc)}
 <div class="wrap">
   <div class="hero">
     <div class="who" id="who"></div>
+    <div class="score" id="overall"></div>
     <div class="ctl">
       <div class="pills" id="classes" role="group" aria-label="Class"></div>
       <div class="pills mode" id="modes" role="group" aria-label="Mode"></div>
@@ -142,6 +153,10 @@ a{color:var(--acc)}
   <details class="more"><summary>How the advice works</summary>
     <p><b>Enhance next:</b> score = slot weight × levels left ÷ all levels. Levels = enchant up to the item's own max (from the official data) plus breakthrough levels. Slot weights are an <span class="tag t-asm">assumption</span>.</p>
     <p><b>Reroll next:</b> each slot has a list of wanted Soul Binding lines (gameplay.tips, PvE/raid focus) <span class="tag t-src">sourced</span>, weighted by class <span class="tag t-der">derived</span> and mode (PvP <span class="tag t-asm">assumption</span>). Lines not on the list are rerolled first; each suggestion names the best line you are still missing and its rough roll chance. Lines marked "extra" (added by Philosopher's Stones) and fixed-line items such as bracelets are left alone. When a piece's lines are fine, it suggests Bind until 100%.</p>
+  </details>
+  <details class="more"><summary>How the S+ to D grades and BIS work</summary>
+    <p>Each piece gets a score from 0 to 100, made of four parts: <b>Level</b> (enchant + breakthrough out of the item's max, 35%), <b>Lines</b> (your Soul Binding lines vs. the best possible lines for this slot, class and mode, 40%), <b>Bind</b> (Soul Bind rate, 15%) and <b>Stones</b> (manastone grades: Common 25%, Rare 50%, Legend 75%, Unique 100%, 10%). Parts that don't apply to a piece are left out. Grades: S+ ≥ 95, S ≥ 88, A ≥ 78, B ≥ 65, C ≥ 50, else D. The overall grade is the average weighted by slot weight.</p>
+    <p><b>BIS</b> here means the piece is fully done: max level, only wanted lines, 100% Soul Bind. Whether a better base item exists for the slot is not checked, because no source lists the best items per slot. You can list them yourself in the config under <code>score.bisItems</code>. All weights and cut-offs are <span class="tag t-asm">assumptions</span>, not an official rating.</p>
   </details>
   <details class="more"><summary>Edit the data (config JSON)</summary>
     <p>Wanted lines per slot, weights, class multipliers. Apply keeps it in this browser; Copy to save it elsewhere.</p>
@@ -191,7 +206,9 @@ function lineState(slotCfg, line){
   return v > 0 ? 'ok' : 'rr';
 }
 
-function itemCard(s, it, hot){
+const tcls = t => 't-' + (t === 'S+' ? 'Sp' : t === '?' ? 'q' : t);
+const PART = {enhance: 'Level', lines: 'Lines', bind: 'Bind', stones: 'Stones'};
+function itemCard(s, it, hot, sc){
   const g = gradeColor(it.grade), maxE = it.maxE ?? 15, maxX = it.maxX ?? 0;
   const editing = st.editing === s.id;
   const lines = it.lines.map(l => {
@@ -201,8 +218,9 @@ function itemCard(s, it, hot){
   const missingN = it.lineCount != null ? Math.max(0, it.lineCount - it.lines.filter(l => !l.added).length) : 0;
   return `<article class="item${hot ? ' hot' : ''}" style="--g:${g}" id="it-${esc(s.id)}">
     <div class="ih"><div class="ico">${it.icon ? `<img src="${esc(it.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${esc(s.name[0])}</span>`}<span class="lv">+${it.enc}${it.exc ? ' ★' + it.exc : ''}</span></div>
-      <div class="nm"><b>${esc(it.name || s.name)}</b><span>${esc(s.name)}${it.category ? ' · ' + esc(it.category) : ''}${it.grade ? ' · ' + esc(it.grade) : ''}</span></div>
-      <button class="ed" data-edit="${esc(s.id)}">${editing ? 'Done' : 'Edit'}</button></div>
+      <div class="nm"><b>${esc(it.name || s.name)}${sc?.maxed ? '<span class="bis" title="Max level, only wanted lines, 100% Soul Bind. Whether this base item is the best one for the slot is not checked unless listed in the config (score.bisItems).">BIS</span>' : ''}</b><span>${esc(s.name)}${it.category ? ' · ' + esc(it.category) : ''}${it.ilvl ? ' · iLvl ' + esc(it.ilvl) : ''} · <button class="ed" data-edit="${esc(s.id)}">${editing ? 'Done' : 'Edit'}</button></span></div>
+      <div class="tier ${tcls(sc?.tier ?? '?')}" title="${sc?.pct != null ? sc.pct + ' / 100' : 'No details'}">${esc(sc?.tier ?? '?')}</div></div>
+    ${sc?.pct != null ? `<div class="parts">${Object.entries(sc.parts).map(([k, v]) => `<span>${PART[k]} <b>${Math.round(v * 100)}%</b></span>`).join('')}<span style="margin-left:auto">Score <b>${sc.pct}</b></span></div>` : ''}
     <div class="meters">
       <span>Enchant</span><div class="m"><i style="width:${Math.min(100, it.enc / maxE * 100)}%"></i></div><em>+${it.enc}/${maxE}</em>
       ${maxX ? `<span>Breakthrough</span><div class="m"><i style="width:${Math.min(100, it.exc / maxX * 100)}%"></i></div><em>${it.exc}/${maxX}</em>` : ''}
@@ -234,15 +252,18 @@ function blank(s){ return {slot: s.id, name: '', icon: '', grade: '', category: 
 function render(){
   renderTop();
   const a = E.advise(C, st.gear, st.cls, st.mode);
+  const sg = E.scoreGear(C, st.gear, st.cls, st.mode);
   const hotIds = new Set([a.enhance[0]?.slot, ...a.reroll.slice(0, 3).map(r => r.slot)]);
   const has = Object.keys(st.gear).length;
   const groups = [...new Set(C.slots.map(s => s.group))];
   $('gear').innerHTML = has ? groups.map(gname => {
-    const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id))).join('');
+    const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id), sg.items[s.id])).join('');
     return cards ? `<section class="group"><h2>${esc(gname)}</h2><div class="items">${cards}</div></section>` : '';
   }).join('') + `<p style="margin-top:18px"><button class="btn ghost" id="clear">Clear gear</button></p>`
   : `<div class="start"><h2>No gear yet</h2><p>Search your character at the top. The official data fills in every piece, its lines and manastones.</p><p><button class="btn" id="manual">Add gear by hand</button></p></div>`;
 
+  const bisN = Object.values(sg.items).filter(x => x.maxed).length, scored = Object.values(sg.items).filter(x => x.pct != null).length;
+  $('overall').innerHTML = has ? `<div class="tier big ${tcls(sg.tier)}">${esc(sg.tier)}</div><div><div class="pc">${sg.pct}<span style="font-size:15px;color:var(--mute)"> / 100</span></div><p>Gear score for ${esc(a.cls.name)} ${esc(C.modes[st.mode].label)} · ${bisN} of ${scored} pieces BIS</p></div>` : '';
   $('upn').textContent = a.enhance.length; $('rrn').textContent = a.reroll.length;
   $('up').innerHTML = a.enhance.slice(0, 5).map((x, i) => `<li data-go="${esc(x.slot)}"><span class="k">${i + 1}</span><div><b>${esc(x.name)}</b> ${esc(x.next)}<p>${esc(x.item ? x.item + ' · ' : '')}${esc(x.why)}</p></div></li>`).join('') || '<li class="empty">Nothing left to enhance.</li>';
   $('rr').innerHTML = a.reroll.slice(0, 6).map((x, i) => x.bindNext

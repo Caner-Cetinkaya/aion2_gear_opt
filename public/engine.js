@@ -62,6 +62,11 @@
         pve: { "Double Chance": 1.3, "Damage Boost": 1.2, "Critical Damage Boost": 1.2, "Accuracy": 1.2 }, pvp: {},
         notes: { pve: "Odealo: Double Chance, damage multipliers, Crit and enough Accuracy.", pvp: "No class-specific PvP source found." } }
     ],
+    // Score = weighted share of what this item can still gain. Weights and tier cut-offs are ASSUMPTIONS (editable).
+    score: { weights: { enhance: 0.35, lines: 0.40, bind: 0.15, stones: 0.10 },
+             tiers: [["S+", 95], ["S", 88], ["A", 78], ["B", 65], ["C", 50], ["D", 0]],
+             stoneGrade: { Common: 0.25, Rare: 0.5, Legend: 0.75, Unique: 1, Epic: 1 },
+             bisItems: {} },
     classNote: "Class multipliers are DERIVED: odealo gives PvE priorities mostly as manastone stats; they are mapped onto matching Soul Binding lines.",
     // Order inferred from manastone values in real data (Common +6 < Rare +9 < Legend +13 < Unique +15). Colours are cosmetic.
     grades: { Common: "#9aa4ad", Rare: "#4fc98d", Legend: "#4f9dff", Unique: "#f2b33d", Special: "#b77cff", Epic: "#ff7a3d" }
@@ -80,6 +85,7 @@
       icon: String(entry.icon ?? d.icon ?? ""),
       grade: String(entry.grade ?? d.grade ?? ""),
       category: String(d.categoryName ?? ""),
+      ilvl: d.level != null ? num(d.level) : null,
       enc: num(entry.enchantLevel), exc: num(entry.exceedLevel),
       maxE: d.maxEnchantLevel != null ? num(d.maxEnchantLevel) : null,
       maxX: d.maxExceedEnchantLevel != null ? num(d.maxExceedEnchantLevel) : 0,
@@ -147,5 +153,49 @@
     return { enhance, reroll, cls };
   }
 
-  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, num };
+  const tierOf = (cfg, pct) => (cfg.score?.tiers || [["S+",95],["S",88],["A",78],["B",65],["C",50],["D",0]]).find(([, min]) => pct >= min)?.[0] || "D";
+
+  // 0-100 score for one piece, with its parts, so the page can explain it.
+  function scoreItem(cfg, slotCfg, it, cls, mode) {
+    const W = cfg.score?.weights || { enhance: .35, lines: .4, bind: .15, stones: .1 };
+    const parts = {};
+    if (!it.detail && it.icon) return { pct: null, tier: "?", parts, maxed: false, bisItem: null }; // imported but details failed
+    const maxE = it.maxE ?? 15, maxX = it.maxX ?? 0;
+    parts.enhance = (maxE + maxX) ? (Math.min(it.enc, maxE) + Math.min(it.exc, maxX)) / (maxE + maxX) : 1;
+    const own = it.lines.filter(l => !l.added);
+    if (it.random && slotCfg.lines.length && own.length) {
+      const vals = own.map(l => lineValue(cfg, slotCfg, cls, mode, l.n));
+      const ideal = slotCfg.lines.map(t => lineValue(cfg, slotCfg, cls, mode, t)).sort((a, b) => b - a);
+      // "Skill" may appear on several lines; the ideal assumes the best distinct wanted lines.
+      const best = ideal.slice(0, own.length).reduce((a, b) => a + b, 0);
+      parts.lines = best ? Math.min(1, vals.reduce((a, b) => a + b, 0) / best) : 1;
+    }
+    if (it.bind != null && it.random) parts.bind = Math.min(1, it.bind / 100);
+    if (it.stoneSlots) {
+      const G = cfg.score?.stoneGrade || {};
+      parts.stones = it.stones.reduce((a, m) => a + (G[m.grade] ?? 0.5), 0) / it.stoneSlots;
+    }
+    let sum = 0, wsum = 0;
+    for (const [k, v] of Object.entries(parts)) { sum += v * (W[k] || 0); wsum += W[k] || 0; }
+    const pct = wsum ? Math.round(sum / wsum * 100) : 0;
+    const bisList = cfg.score?.bisItems?.[slotCfg.id] || [];
+    const linesPerfect = parts.lines == null || parts.lines >= 0.999;
+    const maxed = parts.enhance >= 1 && linesPerfect && (parts.bind == null || parts.bind >= 1);
+    return { pct, tier: tierOf(cfg, pct), parts, maxed, bisItem: bisList.length ? bisList.includes(it.name) : null };
+  }
+
+  function scoreGear(cfg, gear, clsId, mode) {
+    const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
+    const items = {}; let sum = 0, w = 0;
+    for (const s of cfg.slots) {
+      const it = gear[s.id]; if (!it) continue;
+      const sc = scoreItem(cfg, s, it, cls, mode); items[s.id] = sc;
+      if (sc.pct == null) continue;
+      sum += sc.pct * (s.w || 1); w += s.w || 1;
+    }
+    const pct = w ? Math.round(sum / w) : 0;
+    return { pct, tier: tierOf(cfg, pct), items };
+  }
+
+  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, scoreItem, scoreGear, num };
 })(typeof globalThis !== "undefined" ? globalThis : this);
