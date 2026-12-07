@@ -109,6 +109,27 @@ details.more p,details.more li{color:var(--mute);font-size:14px}
 .score{display:flex;gap:16px;align-items:center}
 .score .pc{font:700 26px Sora,sans-serif}.score p{margin:0;color:var(--mute);font-size:13px}
 .parts{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mute)}.parts b{color:var(--ink);font-weight:600}
+.plan{display:grid;gap:10px}
+.up{background:linear-gradient(#14141c,#14141c) padding-box,linear-gradient(120deg,#ff8a3d,#ffd84d,#8f7cff,#5ea4ff) border-box;border:1.5px solid transparent;border-radius:16px;padding:16px;margin:8px 0 6px;display:grid;gap:12px}
+.up .ih .lab{font:600 12px Inter,sans-serif;background:#ecebf4;color:#14141c;border-radius:99px;padding:2px 10px;margin-bottom:4px;display:inline-block}
+.sbar{position:relative;height:10px;border-radius:9px;background:#22222f;margin:14px 0 4px}
+.sbar .cur{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#8d8ba3}
+.sbar .rng{position:absolute;top:-2px;bottom:-2px;border-radius:9px;background:linear-gradient(90deg,#ff8a3d,#ffd84d,#8f7cff);box-shadow:0 0 14px -2px #8f7cff}
+.sbar .tk{position:absolute;top:-16px;font:600 10px Inter,sans-serif;color:var(--mute);transform:translateX(-50%)}
+.sbar .tk::after{content:"";position:absolute;left:50%;top:14px;height:16px;border-left:1px dotted #55556a}
+.sbar-l{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+ol.rs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.rs li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:7px 10px;border-radius:12px;background:#1c1c27;font-size:13.5px}
+ol.rs li:first-child{box-shadow:inset 0 0 0 1.5px #c9a24a}
+ol.rs .k{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px Sora,sans-serif;background:linear-gradient(135deg,#ffd84d,#8f7cff);color:#14141c}
+ol.rs .c{margin-left:auto;color:var(--mute);white-space:nowrap}
+.tt{display:grid;grid-template-columns:auto auto 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.tt b{font-weight:600}.tt .ch{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.chip.best{background:#4a3a14;color:#ffd36a}.chip.good{background:#2f2652;color:#c4b5ff}.chip.fine{background:#26262f;color:#d6d4e4}
+.then{font-size:13px;color:#b9a8ff;font-weight:600}
+details.rp summary{cursor:pointer;font-size:12.5px;color:var(--acc);font-weight:600}
+details.rp[open] summary{margin-bottom:8px}
 a{color:var(--acc)}
 @media(max-width:640px){form.search{justify-content:stretch}#iname{max-width:none}.items{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}
@@ -157,6 +178,7 @@ a{color:var(--acc)}
   <details class="more"><summary>How the S+ to D grades and BIS work</summary>
     <p>Each piece gets a score from 0 to 100, made of four parts: <b>Level</b> (enchant + breakthrough out of the item's max, 35%), <b>Lines</b> (your Soul Binding lines vs. the best possible lines for this slot, class and mode, 40%), <b>Bind</b> (Soul Bind rate, 15%) and <b>Stones</b> (manastone grades: Common 25%, Rare 50%, Legend 75%, Unique 100%, 10%). Parts that don't apply to a piece are left out. Grades: S+ ≥ 95, S ≥ 88, A ≥ 78, B ≥ 65, C ≥ 50, else D. The overall grade is the average weighted by slot weight.</p>
     <p><b>BIS</b> here means the piece is fully done: max level, only wanted lines, 100% Soul Bind. Whether a better base item exists for the slot is not checked, because no source lists the best items per slot. You can list them yourself in the config under <code>score.bisItems</code>. All weights and cut-offs are <span class="tag t-asm">assumptions</span>, not an official rating.</p>
+    <p><b>Up next and reroll plans:</b> for each piece, lines that are not wanted are rerolled first (or the weakest wanted one if all are wanted). Targets are split into Best / Good / Fine by their value for your class and mode; Best and Good count as a hit. "% a try" adds up the per-stat roll chances from gameplay.tips for the targets <span class="tag t-der">approximate</span>; the real roll pool per slot is not confirmed. The score range shows the worst and best accepted outcome. "Up next" is the piece with the biggest gain, weighted by slot and scaled down for long shots under 5% a try <span class="tag t-asm">assumption</span>.</p>
   </details>
   <details class="more"><summary>Edit the data (config JSON)</summary>
     <p>Wanted lines per slot, weights, class multipliers. Apply keeps it in this browser; Copy to save it elsewhere.</p>
@@ -208,7 +230,7 @@ function lineState(slotCfg, line){
 
 const tcls = t => 't-' + (t === 'S+' ? 'Sp' : t === '?' ? 'q' : t);
 const PART = {enhance: 'Level', lines: 'Lines', bind: 'Bind', stones: 'Stones'};
-function itemCard(s, it, hot, sc){
+function itemCard(s, it, hot, sc, plan){
   const g = gradeColor(it.grade), maxE = it.maxE ?? 15, maxX = it.maxX ?? 0;
   const editing = st.editing === s.id;
   const lines = it.lines.map(l => {
@@ -227,11 +249,36 @@ function itemCard(s, it, hot, sc){
       ${it.bind != null ? `<span>Soul Bind</span><div class="m b"><i style="width:${Math.min(100, it.bind)}%"></i></div><em>${it.bind}%</em>` : ''}
     </div>
     ${editing ? editor(s, it) : (lines || missingN ? `<ul class="lines">${lines}${missingN ? `<li><span class="d"></span><span style="color:var(--mute)">${missingN} line${missingN > 1 ? 's' : ''} not in the data</span></li>` : ''}</ul>` : '')}
+    ${plan && plan.steps.length && !editing ? `<details class="rp"><summary>Reroll plan: ${esc(plan.now.tier)} → ${esc(plan.after)}</summary>${planHtml(plan, it)}</details>` : ''}
     ${it.stones.length ? `<div class="stones">${it.stones.map(m => `<span style="--sg:${gradeColor(m.grade)}"><b>${esc(m.n)}</b> ${esc(m.v)}</span>`).join('')}</div>` : ''}
     ${it.pvp?.length ? `<div class="stones">${it.pvp.map(m => `<span>${esc(m.n)} ${esc(m.v)}</span>`).join('')}</div>` : ''}
   </article>`;
 }
 
+
+const TIERS = () => (C.score?.tiers || []).filter(([t]) => t !== 'D');
+function planHtml(p, it){
+  if (!p) return '';
+  const cur = p.now.pct, rng = p.steps.length ? `<span class="rng" style="left:${p.low}%;width:${Math.max(1.5, p.high - p.low)}%"></span>` : '';
+  const ticks = TIERS().map(([t, min]) => `<span class="tk" style="left:${min}%">${esc(t)}</span>`).join('');
+  const chips = (arr, k) => arr.map(w => `<span class="chip ${k}">${esc(w.t)}</span>`).join('');
+  const valOf = w => C.rollChance?.[w.t] ? '' : '';
+  return `<div class="plan">
+    <div><div class="sbar"><span class="cur" style="width:${cur}%"></span>${rng}${ticks}</div>
+      <div class="sbar-l"><span>now ${cur}</span><span>${p.steps.length ? `after rerolls ${p.low === p.high ? p.high : p.low + ' to ' + p.high}` : 'no reroll needed'}</span></div></div>
+    ${p.steps.length ? `<ol class="rs">${p.steps.map((x, i) => `<li><span class="k">${i + 1}</span><span>Reroll <b>${esc(x.line)}</b> ${x.value ? `<span style="color:var(--mute)">${esc(x.value)}</span>` : ''}</span><span style="color:var(--mute)">→ ideally ${x.targets.map(t => `<b style="color:var(--ink)">${esc(t)}</b>`).join(', ')}</span><span class="c" title="Approximate: sum of per-stat roll chances from gameplay.tips; the real pool per slot is not confirmed.">~${x.chance}% a try</span></li>`).join('')}</ol>
+    <div style="font-size:12.5px;color:var(--mute)">Reroll each until it lands one of these it doesn't have yet:</div>
+    <div class="tt">${p.tiers.best.length ? `<b>Best</b><span></span><div class="ch">${chips(p.tiers.best, 'best')}</div>` : ''}${p.tiers.good.length ? `<b>Good</b><span></span><div class="ch">${chips(p.tiers.good, 'good')}</div>` : ''}${p.tiers.fine.length ? `<b>Fine</b><span style="color:var(--mute);font-size:12px">not worth a reroll</span><div class="ch">${chips(p.tiers.fine, 'fine')}</div>` : ''}</div>` : ''}
+    ${p.bindNext ? `<div class="then">✦ Then bind it fully (now ${esc(it.bind)}%).</div>` : ''}
+  </div>`;
+}
+function upHtml(u, sg){
+  if (!u) return '';
+  const it = u.item, p = u.plan;
+  return `<section class="up" aria-label="Up next"><div class="ih"><div class="ico" style="--g:${gradeColor(it.grade)}">${it.icon ? `<img src="${esc(it.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${esc(u.name[0])}</span>`}<span class="lv">+${it.enc}${it.exc ? ' ★' + it.exc : ''}</span></div>
+    <div class="nm"><span class="lab">Up next</span><b style="color:var(--ink)">${esc(it.name || u.name)} <span style="font-weight:500;color:var(--mute)">${esc(p.now.tier)} ${p.now.pct} → </span><span style="color:#ffd36a">${esc(p.after)} ${p.low === p.high ? p.high : p.low + ' to ' + p.high}</span></b><span>${esc(u.name)} · biggest gain from rerolling, weighted by slot</span></div></div>
+    ${planHtml(p, it)}</section>`;
+}
 function editor(s, it){
   const txt = it.lines.filter(l => l.n !== 'Skill').map(l => `${l.n}: ${l.v}${l.added ? ' (extra)' : ''}`).join('\n') + (it.lines.some(l => l.n === 'Skill') ? '\n' + it.lines.filter(l => l.n === 'Skill').map(l => `Skill: ${l.label} ${l.v}`).join('\n') : '');
   return `<div class="editor" data-slot="${esc(s.id)}">
@@ -256,8 +303,8 @@ function render(){
   const hotIds = new Set([a.enhance[0]?.slot, ...a.reroll.slice(0, 3).map(r => r.slot)]);
   const has = Object.keys(st.gear).length;
   const groups = [...new Set(C.slots.map(s => s.group))];
-  $('gear').innerHTML = has ? groups.map(gname => {
-    const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id), sg.items[s.id])).join('');
+  $('gear').innerHTML = has ? upHtml(E.upNext(C, st.gear, st.cls, st.mode), sg) + groups.map(gname => {
+    const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id), sg.items[s.id], E.planItem(C, s, st.gear[s.id], a.cls, st.mode))).join('');
     return cards ? `<section class="group"><h2>${esc(gname)}</h2><div class="items">${cards}</div></section>` : '';
   }).join('') + `<p style="margin-top:18px"><button class="btn ghost" id="clear">Clear gear</button></p>`
   : `<div class="start"><h2>No gear yet</h2><p>Search your character at the top. The official data fills in every piece, its lines and manastones.</p><p><button class="btn" id="manual">Add gear by hand</button></p></div>`;

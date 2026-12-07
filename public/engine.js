@@ -184,6 +184,46 @@
     return { pct, tier: tierOf(cfg, pct), parts, maxed, bisItem: bisList.length ? bisList.includes(it.name) : null };
   }
 
+  // Rough roll chance per try as a number (midpoint of "~2-3%"). Source: gameplay.tips, per stat, not per slot pool.
+  const chanceNum = (cfg, stat) => { const m = String(cfg.rollChance?.[stat] ?? "").match(/([\d.]+)(?:\s*-\s*([\d.]+))?/); return m ? (m[2] ? (+m[1] + +m[2]) / 2 : +m[1]) : 0; };
+
+  // Reroll plan for one piece: which lines to reroll, what to aim for, chance per try, expected score range after.
+  function planItem(cfg, slotCfg, it, cls, mode) {
+    const now = scoreItem(cfg, slotCfg, it, cls, mode);
+    if (!it.random || !slotCfg.lines.length || now.pct == null) return null;
+    const own = it.lines.filter(l => !l.added);
+    const have = new Set(own.map(l => l.n.toLowerCase()));
+    const val = t => lineValue(cfg, slotCfg, cls, mode, t);
+    const wanted = slotCfg.lines.filter(t => t !== "Skill" && !have.has(t.toLowerCase())).map(t => ({ t, v: val(t), c: chanceNum(cfg, t) })).sort((a, b) => b.v - a.v);
+    if (!wanted.length) return { now, steps: [], tiers: { best: [], good: [], fine: [] }, low: now.pct, high: now.pct, bindNext: it.bind != null && it.bind < 100 };
+    const top = wanted[0].v;
+    const tiers = { best: wanted.filter(w => w.v >= top * 0.66), good: wanted.filter(w => w.v < top * 0.66 && w.v >= top * 0.4), fine: wanted.filter(w => w.v < top * 0.4) };
+    const accept = tiers.best.concat(tiers.good);
+    const scored = own.map(l => ({ l, v: val(l.n) }));
+    const bad = scored.filter(x => x.v === 0);
+    const picks = (bad.length ? bad : scored.filter(x => top - x.v > 0.5).sort((a, b) => a.v - b.v).slice(0, 1)).filter(x => accept.some(a => a.v > x.v)).slice(0, accept.length);
+    const total = accept.reduce((a, w) => a + w.c, 0);
+    const steps = picks.map((x, i) => ({ line: x.l.label || x.l.n, value: x.l.v, wanted: x.v > 0,
+      targets: accept.filter(a => a.v > x.v).map(a => a.t), chance: Math.round(total * (accept.length - i) / accept.length * 10) / 10 }));
+    // Score range after the rerolls: worst accepted vs best possible outcome, Soul Bind unchanged.
+    const sim = pickFn => { const lines = it.lines.slice(); picks.forEach((x, i) => { const k = lines.indexOf(x.l); const tg = pickFn(i); if (k >= 0 && tg) lines[k] = { n: tg.t, v: "", added: false }; }); return scoreItem(cfg, slotCfg, { ...it, lines }, cls, mode).pct; };
+    const high = sim(i => accept[i]), low = sim(i => accept[Math.max(0, accept.length - 1 - i)]);
+    return { now, steps, tiers, low: Math.min(low, high), high: Math.max(low, high), bindNext: it.bind != null && it.bind < 100,
+             after: tierOf(cfg, Math.max(low, high)), afterLow: tierOf(cfg, Math.min(low, high)) };
+  }
+
+  // The piece whose reroll plan gains the most (by slot weight).
+  function upNext(cfg, gear, clsId, mode) {
+    const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
+    let best = null;
+    for (const s of cfg.slots) { const it = gear[s.id]; if (!it) continue;
+      const p = planItem(cfg, s, it, cls, mode); if (!p || !p.steps.length) continue;
+      // Long shots count less: scaled by the first step's chance per try (5% or more = full). ASSUMPTION.
+      const gain = ((p.low + p.high) / 2 - p.now.pct) * (s.w || 1) * Math.min(1, Math.sqrt((p.steps[0].chance || 0) / 5));
+      if (!best || gain > best.gain) best = { slot: s.id, name: s.name, item: it, plan: p, gain }; }
+    return best;
+  }
+
   function scoreGear(cfg, gear, clsId, mode) {
     const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
     const items = {}; let sum = 0, w = 0;
@@ -197,5 +237,5 @@
     return { pct, tier: tierOf(cfg, pct), items };
   }
 
-  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, scoreItem, scoreGear, num };
+  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, scoreItem, scoreGear, planItem, upNext, num };
 })(typeof globalThis !== "undefined" ? globalThis : this);
