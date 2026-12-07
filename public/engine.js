@@ -29,7 +29,12 @@
       { id: "Belt",      name: "Belt",     group: "Other",       w: 0.3, lines: [] },
       { id: "Amulet",    name: "Amulet",   group: "Other",       w: 0.3, lines: [] },
       { id: "Rune1",     name: "Rune 1",   group: "Other",       w: 0.3, lines: [] },
-      { id: "Rune2",     name: "Rune 2",   group: "Other",       w: 0.3, lines: [] }
+      { id: "Rune2",     name: "Rune 2",   group: "Other",       w: 0.3, lines: [] },
+      { id: "Arcana1",   name: "Arcana 1", group: "Arcana",      w: 0.5, lines: [] },
+      { id: "Arcana2",   name: "Arcana 2", group: "Arcana",      w: 0.5, lines: [] },
+      { id: "Arcana3",   name: "Arcana 3", group: "Arcana",      w: 0.5, lines: [] },
+      { id: "Arcana4",   name: "Arcana 4", group: "Arcana",      w: 0.5, lines: [] },
+      { id: "Arcana5",   name: "Arcana 5", group: "Arcana",      w: 0.5, lines: [] }
     ],
     modes: {
       pve: { label: "PvE", mult: {}, src: "No general change." },
@@ -281,7 +286,7 @@
       const it = gear[s.id]; if (!it) continue;
       const sc = scoreItem(cfg, s, it, cls, mode); items[s.id] = sc;
       if (sc.pct == null) continue;
-      sum += sc.pct * (s.w || 1); w += s.w || 1;
+      sum += sc.pct * (s.w ?? 1); w += s.w ?? 1;
     }
     const pct = w ? Math.round(sum / w) : 0;
     return { pct, tier: tierOf(cfg, pct), items };

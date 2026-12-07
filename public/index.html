@@ -151,6 +151,18 @@ ul.lines li.miss{opacity:.55}
 .qnav button{width:32px;height:32px;border-radius:9px;border:1px solid #3a3a50;background:#1c1c27;font-size:16px;line-height:1}
 .qnav button:disabled{opacity:.35;cursor:default}
 ol.steps li .si{width:28px;height:28px;border-radius:8px;object-fit:cover;border:1.5px solid var(--g,#3a3a50);background:#0c0c12}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{border:0;background:transparent;color:var(--mute);padding:10px 14px;font-weight:600;border-bottom:2px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.board{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.board .ih img{width:40px;height:40px;border-radius:10px;background:#0c0c12}
+.board ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13px;max-height:260px;overflow:auto}
+.board li{display:flex;gap:8px;padding:3px 8px;border-radius:7px;background:#0f0f16}.board li .v{margin-left:auto;color:var(--mute)}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.st b{font:600 22px Sora,sans-serif;float:right}.st h3{font-size:14px;margin-bottom:6px}.st p{margin:2px 0;font-size:12.5px;color:var(--mute)}
+.note2{font-size:12.5px;color:var(--mute);margin:10px 0 0}
 a{color:var(--acc)}
 @media(max-width:640px){form.search{justify-content:stretch}#iname{max-width:none}.items{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}
@@ -231,7 +243,7 @@ const SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 
 let C = LS('a2.cfg.v2') || structuredClone(E.DEFAULT_CONFIG);
 let st = Object.assign({cls: 'ranger', mode: 'pve', gear: {}, region: 'eu', char: null, editing: null}, LS('a2.state.v2') || {});
-const ideal = new Set(); let upIdx = 0;
+const ideal = new Set(); let upIdx = 0; st.tab = st.tab || 'gear';
 const save = () => SS('a2.state.v2', {...st, editing: null});
 const gradeColor = g => C.grades?.[g] || '#5d6d73';
 
@@ -309,6 +321,34 @@ function upHtml(q, sg){
     <div class="qnav"><button data-q="-1" aria-label="Previous item" ${upIdx === 0 ? 'disabled' : ''}>‹</button><span>${upIdx + 1} / ${q.length}</span><button data-q="1" aria-label="Next item" ${upIdx >= q.length - 1 ? 'disabled' : ''}>›</button></div></div>
     ${planHtml(p, it)}</section>`;
 }
+
+function petwingHtml(){
+  const pw = st.char?.petwing; if (!pw) return '';
+  const one = (x, label) => x ? `<article class="item" style="--g:${gradeColor(x.grade)}"><div class="ih"><div class="ico">${x.icon ? `<img src="${esc(x.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${x.enchantLevel != null ? `<span class="lv">+${esc(x.enchantLevel)}</span>` : ''}</div><div class="nm"><b>${esc(x.name)}</b><span>${label}${x.level != null ? ' · Lv ' + esc(x.level) : ''}${x.grade ? ' · ' + esc(x.grade) : ''}</span></div></div></article>` : '';
+  const cards = one(pw.wing, 'Wings') + one(pw.wingSkin, 'Wing appearance') + one(pw.pet, 'Pet');
+  return cards ? `<section class="group"><h2>Wings and pet</h2><div class="items">${cards}</div></section>` : '';
+}
+function daevHtml(){
+  const boards = st.char?.boards || [];
+  if (!boards.length) return '<p class="empty" style="margin-top:14px">No Daevanion data. Import your character again.</p>';
+  const tot = boards.reduce((a, b) => a + (+b.openNodeCount || 0), 0), all = boards.reduce((a, b) => a + (+b.totalNodeCount || 0), 0);
+  const low = boards.slice().sort((a, b) => (a.openPercent ?? 0) - (b.openPercent ?? 0))[0];
+  return `<p class="note2">${tot} of ${all} nodes open (${all ? Math.round(tot / all * 100) : 0}%). Least complete: <b style="color:var(--ink)">${esc(low.name)}</b> (${esc(low.openPercent)}%). Which nodes are worth most for your class is not rated yet <span class="tag t-asm">no source</span>.</p>
+  <div class="boards">${boards.map(b => { const d = st.char.boardDetail?.[b.id];
+    return `<div class="board"><div class="ih">${b.icon ? `<img src="${esc(b.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="nm"><b>${esc(b.name)}</b><span>${esc(b.openNodeCount)} / ${esc(b.totalNodeCount)} nodes</span></div><div class="tier sm ${tcls(b.openPercent >= 95 ? 'S+' : b.openPercent >= 88 ? 'S' : b.openPercent >= 78 ? 'A' : b.openPercent >= 65 ? 'B' : b.openPercent >= 50 ? 'C' : 'D')}" title="Share of nodes open">${esc(b.openPercent)}%</div></div>
+      <div class="m"><i style="width:${Math.min(100, +b.openPercent || 0)}%"></i></div>
+      ${d && d.length ? `<details class="rp"><summary>Active effects (${d.length})</summary><ul>${d.map(e => `<li>${esc(e.t)}${e.n > 1 ? `<span class="v">×${e.n}</span>` : ''}</li>`).join('')}</ul></details>` : ''}</div>`; }).join('')}</div>`;
+}
+function statsHtml(){
+  const list = st.char?.stats || [];
+  if (!list.length) return '<p class="empty" style="margin-top:14px">No stat data. Import your character again.</p>';
+  const card = x => `<div class="st"><b>${esc(x.value)}</b><h3>${esc(x.name)}</h3>${(x.statSecondList || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  const deity = list.filter(x => /\[/.test(x.name)), base = list.filter(x => !/\[/.test(x.name) && x.type !== 'ItemLevel');
+  const titles = st.char?.titles || [];
+  return `<section class="group"><h2>Base stats</h2><div class="stg">${base.map(card).join('')}</div></section>
+    <section class="group"><h2>Deity stats</h2><p class="note2">The eight god stats from the official data (e.g. Justice [Nezekan]). If "Pantheon" in the game means something else, tell me and I'll add it.</p><div class="stg">${deity.map(card).join('')}</div></section>
+    ${titles.length ? `<section class="group"><h2>Equipped titles</h2><div class="stg">${titles.map(t => `<div class="st" style="--g:${gradeColor(t.grade)}"><h3 style="color:var(--g)">${esc(t.name)}</h3><p>${esc(t.equipCategory || '')}</p>${(t.equipStatList || []).map(e => `<p>${esc(e.desc)}</p>`).join('')}</div>`).join('')}</div></section>` : ''}`;
+}
 function editor(s, it){
   const txt = it.lines.filter(l => l.n !== 'Skill').map(l => `${l.n}: ${l.v}${l.added ? ' (extra)' : ''}`).join('\n') + (it.lines.some(l => l.n === 'Skill') ? '\n' + it.lines.filter(l => l.n === 'Skill').map(l => `Skill: ${l.label} ${l.v}`).join('\n') : '');
   return `<div class="editor" data-slot="${esc(s.id)}">
@@ -333,12 +373,18 @@ function render(){
   const hotIds = new Set([a.enhance[0]?.slot, ...a.reroll.slice(0, 3).map(r => r.slot)]);
   const has = Object.keys(st.gear).length;
   const groups = [...new Set(C.slots.map(s => s.group))];
-  $('gear').innerHTML = has ? upHtml(E.upQueue(C, st.gear, st.cls, st.mode), sg) + groups.map(gname => {
+  const TABS = [['gear', 'Gear'], ['arcana', 'Arcana'], ['daevanion', 'Daevanion'], ['stats', 'Stats & deities']];
+  const tabBar = `<div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${st.tab === k}">${n}</button>`).join('')}</div>`;
+  const cardsOf = gnames => gnames.map(gname => {
     const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id), sg.items[s.id], E.planItem(C, s, st.gear[s.id], a.cls, st.mode))).join('');
     return cards ? `<section class="group"><h2>${esc(gname)}</h2><div class="items">${cards}</div></section>` : '';
-  }).join('') + `<p style="margin-top:18px"><button class="btn ghost" id="clear">Clear gear</button></p>`
-  : `<div class="start"><h2>No gear yet</h2><p>Search your character at the top. The official data fills in every piece, its lines and manastones.</p><p><button class="btn" id="manual">Add gear by hand</button></p></div>`;
-
+  }).join('');
+  let body = '';
+  if (st.tab === 'arcana') body = (cardsOf(['Arcana']) || '<p class="empty" style="margin-top:14px">No Arcana in the data. Import your character again to load them.</p>') + petwingHtml();
+  else if (st.tab === 'daevanion') body = daevHtml();
+  else if (st.tab === 'stats') body = statsHtml();
+  else body = upHtml(E.upQueue(C, st.gear, st.cls, st.mode), sg) + cardsOf(groups.filter(g => g !== 'Arcana'));
+  $('gear').innerHTML = has || st.char ? tabBar + body + `<p style="margin-top:18px"><button class="btn ghost" id="clear">Clear gear</button></p>` : `<div class="start"><h2>No gear yet</h2><p>Search your character at the top. The official data fills in every piece, its lines and manastones.</p><p><button class="btn" id="manual">Add gear by hand</button></p></div>`;
   const bisN = Object.values(sg.items).filter(x => x.maxed).length, scored = Object.values(sg.items).filter(x => x.pct != null).length;
   $('overall').innerHTML = has ? `<div class="tier big ${tcls(sg.tier)}">${esc(sg.tier)}</div><div><div class="pc">${sg.pct}<span style="font-size:15px;color:var(--mute)"> / 100</span></div><p>Gear score for ${esc(a.cls.name)} ${esc(C.modes[st.mode].label)} · ${bisN} of ${scored} pieces BIS</p></div>` : '';
   $('upn').textContent = a.enhance.length; $('rrn').textContent = a.reroll.length;
@@ -358,6 +404,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, li[data-go]'); if (!b) return;
   if (b.dataset.c) { st.cls = b.dataset.c; render(); }
   else if (b.dataset.m) { st.mode = b.dataset.m; render(); }
+  else if (b.dataset.tab) { st.tab = b.dataset.tab; render(); }
   else if (b.dataset.q) { upIdx += +b.dataset.q; render(); }
   else if (b.dataset.ideal) { ideal.has(b.dataset.ideal) ? ideal.delete(b.dataset.ideal) : ideal.add(b.dataset.ideal); render(); }
   else if (b.dataset.edit) { st.editing = st.editing === b.dataset.edit ? null : b.dataset.edit; render(); }
@@ -419,10 +466,20 @@ async function importChar(h){
   try {
     const info = await api('info', base).catch(() => null); if (info) raw.push({info});
     const p = info?.profile || {};
-    st.char = {name: p.characterName || h.name, cls: p.className || '', lvl: p.characterLevel ?? h.lvl, server: p.serverName || h.srvName, race: p.raceName || '', cp: p.combatPower, img: p.profileImage || ''};
+    st.char = {name: p.characterName || h.name, cls: p.className || '', lvl: p.characterLevel ?? h.lvl, server: p.serverName || h.srvName, race: p.raceName || '', cp: p.combatPower, img: p.profileImage || '',
+      stats: info?.stat?.statList || [], titles: info?.title?.titleList || [], boards: info?.daevanion?.boardList || [], boardDetail: {}};
     const cm = E.matchClass(C, p.className); if (cm) st.cls = cm.id;
     const eq = await api('equipment', base); raw.push({equipment: eq});
     const list = eq?.equipment?.equipmentList || [];
+    st.char.petwing = eq?.petwing || null;
+    // Daevanion boards: active effects of open nodes (field names nodeList/open/effectList[desc] from community code).
+    await Promise.all(st.char.boards.map(async b => {
+      const dd = await api('daevanion', {...base, boardId: b.id}).catch(() => null); if (!dd) return;
+      raw.push({['daevanion ' + b.name]: dd});
+      const counts = new Map();
+      for (const n of dd.nodeList || []) if (n.open) for (const e of n.effectList || []) { const t = String(e.desc ?? '').trim(); if (t) counts.set(t, (counts.get(t) || 0) + 1); }
+      st.char.boardDetail[b.id] = [...counts].map(([t, n]) => ({t, n})).sort((x, y) => y.n - x.n);
+    }));
     const known = new Set(C.slots.map(s => s.id));
     const pieces = list.filter(x => known.has(x.slotPosName));
     let done = 0; const gear = {};
