@@ -1,3 +1,7 @@
 node_modules/
 .netlify/
+.next/
+out/
 .DS_Store
+*.tsbuildinfo
+next-env.d.ts
