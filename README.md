@@ -4,7 +4,8 @@ Tells you which gear piece to enhance next and which Soul Binding line to reroll
 Fan project, not affiliated with NCSOFT.
 
 ## Parts
-- `public/index.html`: the whole site. All game data (slots, lines, caps, class weights) is a JSON config inside the page and can be edited on the page itself.
+- `public/index.html`: the site (UI, character search, manual editing).
+- `public/engine.js`: config (wanted lines per slot, weights, class multipliers), mapping of the official armory data, and the advice logic. No DOM, so it can be tested in Node. The config can also be edited on the page.
 - `netlify/functions/aion.mjs`: a small read-only proxy at `/api/<route>` to the public character data of the official AION 2 website. Needed because browsers can't call plaync.com directly (CORS). Only allow-listed routes and parameters are forwarded; responses are cached.
 
 ## Deploy on Netlify (free plan)
@@ -15,6 +16,5 @@ Fan project, not affiliated with NCSOFT.
 
 ## Known limits
 - The plaync endpoints are **not an official, documented API**. They can change or be blocked at any time. The endpoint list comes from community projects and has not been tested from here.
-- Field names of the responses are not documented. The import matches them best-effort; open "Raw data" on the page to see what came back and fix the mapping in `index.html`.
-- Whether the Soul Binding lines are included in the item detail is unconfirmed.
+- Field names of the responses are not documented; the mapping in `engine.js` (`mapItem`) was checked against one real character (Dec 2026). Open "Raw data" on the page if something looks off.
 - Whether NCSOFT's terms allow this use is unknown.

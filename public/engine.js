@@ -1,0 +1,151 @@
+// Aion 2 Gear Advisor engine: config, mapping of official armory data, and advice. No DOM here, so it can be tested in Node.
+(function (root) {
+  "use strict";
+
+  // Slot keys are the official slotPosName values. "lines" = wanted Soul Binding lines on that slot, best first,
+  // using the in-game names. Source: gameplay.tips "Ideal Stat Lines" (PvE/raid focus), names aligned to the
+  // official armory data. "Skill" stands for a skill line (passive on armour, active on weapon/rings).
+  // Slot weights "w" are ASSUMPTIONS.
+  const DEFAULT_CONFIG = {
+    version: 2,
+    rollChance: { "Damage Boost": "~2-3%", "Combat Speed": "~2-4%", "Weapon Damage Boost": "~4%", "Might": "~2-5%", "Multi-hit Chance": "~5%", "Precision": "~2-6%", "Attack": "~4-8%", "Double Chance": "~1%", "Attack increase": "~1%", "Perfect Chance": "~1%", "Critical Damage Boost": "~3%", "Damage Tolerance": "~3%", "Move Speed": "~2-3%", "Accuracy": "~6%" },
+    slots: [
+      { id: "MainHand",  name: "Weapon",   group: "Weapons",     w: 3,   lines: ["Damage Boost", "Combat Speed", "Weapon Damage Boost", "Might", "Multi-hit Chance", "Precision", "Attack", "Skill"] },
+      { id: "SubHand",   name: "Guard",    group: "Weapons",     w: 2,   lines: ["Damage Boost", "Combat Speed", "Weapon Damage Boost", "Might", "Multi-hit Chance", "Precision", "Attack", "Skill"] },
+      { id: "Helmet",    name: "Helmet",   group: "Armour",      w: 1,   lines: ["Double Chance", "Attack increase", "Attack", "Skill"] },
+      { id: "Shoulder",  name: "Shoulder", group: "Armour",      w: 1,   lines: ["Double Chance", "Critical Damage Boost", "Attack", "Skill"] },
+      { id: "Torso",     name: "Chest",    group: "Armour",      w: 1.2, lines: ["Perfect Chance", "Damage Boost", "Attack", "Skill"] },
+      { id: "Pants",     name: "Pants",    group: "Armour",      w: 1.1, lines: ["Attack increase", "Perfect Chance", "Damage Tolerance", "Attack", "Skill"] },
+      { id: "Gloves",    name: "Gloves",   group: "Armour",      w: 1,   lines: ["Perfect Chance", "Combat Speed", "Attack", "Skill"] },
+      { id: "Boots",     name: "Shoes",    group: "Armour",      w: 1,   lines: ["Perfect Chance", "Move Speed", "Attack", "Skill"] },
+      { id: "Cape",      name: "Cloak",    group: "Armour",      w: 1,   lines: ["Double Chance", "Attack increase", "Perfect Chance", "Attack", "Skill"] },
+      { id: "Necklace",  name: "Necklace", group: "Accessories", w: 0.9, lines: ["Combat Speed", "Might", "Attack", "Skill", "Accuracy"] },
+      { id: "Earring1",  name: "Earring 1", group: "Accessories", w: 0.8, lines: ["Move Speed", "Might", "Precision", "Attack", "Skill", "Accuracy"] },
+      { id: "Earring2",  name: "Earring 2", group: "Accessories", w: 0.8, lines: ["Move Speed", "Might", "Precision", "Attack", "Skill", "Accuracy"] },
+      { id: "Ring1",     name: "Ring 1",   group: "Accessories", w: 0.8, lines: ["Might", "Precision", "Attack", "Skill"] },
+      { id: "Ring2",     name: "Ring 2",   group: "Accessories", w: 0.8, lines: ["Might", "Precision", "Attack", "Skill"] },
+      { id: "Bracelet1", name: "Bracelet 1", group: "Accessories", w: 0.6, lines: [] },
+      { id: "Bracelet2", name: "Bracelet 2", group: "Accessories", w: 0.6, lines: [] },
+      { id: "Belt",      name: "Belt",     group: "Other",       w: 0.3, lines: [] },
+      { id: "Amulet",    name: "Amulet",   group: "Other",       w: 0.3, lines: [] },
+      { id: "Rune1",     name: "Rune 1",   group: "Other",       w: 0.3, lines: [] },
+      { id: "Rune2",     name: "Rune 2",   group: "Other",       w: 0.3, lines: [] }
+    ],
+    modes: {
+      pve: { label: "PvE", mult: {}, src: "No general change." },
+      pvp: { label: "PvP", mult: { "Accuracy": 1.6, "Damage Tolerance": 1.6, "Move Speed": 1.4, "Status Effect Resist": 1.4, "Critical Hit Resist": 1.3, "Skill": 0.8 },
+             src: "PvP weights are ASSUMPTIONS from general advice (accuracy vs evasion/block, status resist, tolerance). No source gives PvP lines per slot." }
+    },
+    classes: [
+      { id: "gladiator", name: "Gladiator", weapon: "Greatsword", role: "Melee / tank",
+        pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2, "Combat Speed": 1.2 }, pvp: { "Combat Speed": 1.2, "Accuracy": 1.2 },
+        notes: { pve: "Manastones: Front Attack > Weapon / Critical / Damage Boost (odealo). gamerblurb names Combat Speed, Critical Hit, Attack, Multi-hit for PvE.", pvp: "gamerblurb: keep Crit and Combat Speed; Accuracy, movement, Crit resist, CC resist and HP gain value." } },
+      { id: "templar", name: "Templar", weapon: "Longsword + shield", role: "Tank",
+        pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.2 },
+        notes: { pve: "Manastones: Front Attack > Weapon / Critical Damage Boost (odealo). If you die: HP, Defense or Accuracy. Tank stones: Block > Defense > HP (metabot).", pvp: "No class-specific PvP source found." } },
+      { id: "assassin", name: "Assassin", weapon: "Daggers", role: "Melee DPS",
+        pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.3, "Weapon Damage Boost": 1.2 }, pvp: { "Critical Damage Boost": 1.2 },
+        notes: { pve: "Manastones: Back Attack > Weapon / Critical / Damage Boost (odealo).", pvp: "PvP Damage Boost is named for burst builds such as Assassin (odealo)." } },
+      { id: "ranger", name: "Ranger", weapon: "Bow", role: "Physical ranged DPS",
+        pve: { "Weapon Damage Boost": 1.3, "Critical Damage Boost": 1.2, "Damage Boost": 1.2 }, pvp: { "Move Speed": 1.2 },
+        notes: { pve: "Manastones: Front Attack > Weapon > Critical / Damage Boost (odealo).", pvp: "No class-specific PvP source found." } },
+      { id: "chanter", name: "Chanter", weapon: "Staff", role: "Support / melee hybrid",
+        pve: { "Double Chance": 1.3, "Weapon Damage Boost": 1.2 }, pvp: {},
+        notes: { pve: "Manastones: Front/Back Attack > Weapon Damage Boost (odealo). Support stones: HP and Defense (metabot).", pvp: "No class-specific PvP source found." } },
+      { id: "cleric", name: "Cleric", weapon: "Mace", role: "Healer",
+        pve: { "Attack": 1.3, "Weapon Damage Boost": 1.2, "Critical Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.2 },
+        notes: { pve: "Odealo: Attack, Cooldown Reduction, Weapon/Critical Damage Boost.", pvp: "No class-specific PvP source found." } },
+      { id: "sorcerer", name: "Sorcerer", alt: "wizard", weapon: "Grimoire", role: "Magic ranged DPS",
+        pve: { "Weapon Damage Boost": 1.3, "Critical Damage Boost": 1.2 }, pvp: { "Move Speed": 1.2 },
+        notes: { pve: "Odealo: Weapon Damage Boost, Front/Critical Damage Boost, Cooldown Reduction.", pvp: "No class-specific PvP source found." } },
+      { id: "spiritmaster", name: "Spiritmaster", alt: "summoner", weapon: "Orb", role: "Magic ranged DPS",
+        pve: { "Double Chance": 1.3, "Damage Boost": 1.2, "Critical Damage Boost": 1.2, "Accuracy": 1.2 }, pvp: {},
+        notes: { pve: "Odealo: Double Chance, damage multipliers, Crit and enough Accuracy.", pvp: "No class-specific PvP source found." } }
+    ],
+    classNote: "Class multipliers are DERIVED: odealo gives PvE priorities mostly as manastone stats; they are mapped onto matching Soul Binding lines.",
+    // Order inferred from manastone values in real data (Common +6 < Rare +9 < Legend +13 < Unique +15). Colours are cosmetic.
+    grades: { Common: "#9aa4ad", Rare: "#4fc98d", Legend: "#4f9dff", Unique: "#f2b33d", Special: "#b77cff", Epic: "#ff7a3d" }
+  };
+
+  const num = v => { const n = parseFloat(String(v ?? "").replace(/[^\d.\-]/g, "")); return isNaN(n) ? 0 : n; };
+
+  // One worn piece from /equipment (entry) plus its /equipment/item detail (may be null).
+  function mapItem(entry, detail) {
+    const d = detail || {};
+    const lines = (Array.isArray(d.subStats) ? d.subStats : []).map(x => ({ n: String(x.name ?? ""), v: String(x.value ?? ""), added: !!x.added }));
+    const skills = (Array.isArray(d.subSkills) ? d.subSkills : []).map(x => ({ n: "Skill", label: String(x.name ?? "Skill"), v: "Lv " + (x.level ?? "?"), added: !!x.added, icon: x.icon || "" }));
+    return {
+      slot: entry.slotPosName,
+      name: String(entry.name ?? d.name ?? ""),
+      icon: String(entry.icon ?? d.icon ?? ""),
+      grade: String(entry.grade ?? d.grade ?? ""),
+      category: String(d.categoryName ?? ""),
+      enc: num(entry.enchantLevel), exc: num(entry.exceedLevel),
+      maxE: d.maxEnchantLevel != null ? num(d.maxEnchantLevel) : null,
+      maxX: d.maxExceedEnchantLevel != null ? num(d.maxExceedEnchantLevel) : 0,
+      bind: d.soulBindRate != null ? num(d.soulBindRate) : null,
+      random: d.subStatRandom !== false,
+      lineCount: d.subStatCount != null ? num(d.subStatCount) : null,
+      lines: lines.concat(skills),
+      stones: (Array.isArray(d.magicStoneStat) ? d.magicStoneStat : []).map(x => ({ n: String(x.name ?? ""), v: String(x.value ?? ""), grade: String(x.grade ?? "") })),
+      stoneSlots: d.magicStoneSlotCount != null ? num(d.magicStoneSlotCount) : null,
+      pvp: (Array.isArray(d.surpassStats) ? d.surpassStats : []).map(x => ({ n: String(x.name ?? ""), v: String(x.value ?? "") })),
+      detail: !!detail
+    };
+  }
+
+  function matchClass(cfg, className) {
+    const c = String(className || "").toLowerCase();
+    return c ? cfg.classes.find(k => c === k.id || c === k.name.toLowerCase() || c === (k.alt || "")) : undefined;
+  }
+
+  function lineValue(cfg, slotCfg, cls, mode, stat) {
+    const L = slotCfg.lines || [];
+    const i = L.findIndex(s => s.toLowerCase() === String(stat).toLowerCase());
+    if (i < 0) { // not on the slot's list: only counts if the mode values it (e.g. PvP resist lines). ASSUMPTION.
+      const mm = cfg.modes[mode]?.mult?.[Object.keys(cfg.modes[mode]?.mult || {}).find(k => k.toLowerCase() === String(stat).toLowerCase())];
+      return mm ? 0.3 * mm : 0; }
+    const m = (cfg.modes[mode]?.mult?.[L[i]] ?? 1) * (cls?.[mode]?.[L[i]] ?? 1);
+    return ((L.length - i) / L.length) * m;
+  }
+
+  // gear: { [slotId]: mapped item }. Returns { enhance: [...], reroll: [...] } best first.
+  function advise(cfg, gear, clsId, mode) {
+    const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
+    const enhance = [], reroll = [];
+    for (const s of cfg.slots) {
+      const it = gear[s.id]; if (!it) continue;
+      const maxE = it.maxE ?? 15, maxX = it.maxX ?? 0, top = maxE + maxX;
+      const lvl = Math.min(it.enc, maxE) + Math.min(it.exc, maxX);
+      if (top > 0 && lvl < top) {
+        const next = it.enc < maxE ? `+${it.enc} → +${it.enc + 1}` : `Breakthrough ${it.exc} → ${it.exc + 1}`;
+        const why = [`${lvl} of ${top} levels`, `slot weight ${s.w}`];
+        if (it.enc >= maxE) why.push("past +" + maxE + ": breakthrough level");
+        enhance.push({ slot: s.id, name: s.name, item: it.name, next, why: why.join(" · "), score: (s.w || 1) * (top - lvl) / top });
+      }
+      if (!it.random || !s.lines.length || !it.lines.length) continue;
+      const own = it.lines.filter(l => !l.added);
+      const have = own.map(l => l.n.toLowerCase());
+      const missing = s.lines.filter(t => t !== "Skill" && !have.includes(t.toLowerCase()))
+        .map(t => ({ t, v: lineValue(cfg, s, cls, mode, t) })).sort((a, b) => b.v - a.v);
+      // Unwanted lines (not on the slot's list) are rerolled first, each aiming at the next best missing line.
+      // If all lines are wanted, only the weakest one is suggested, and only when the best missing line is clearly better.
+      const scored = own.map(l => ({ l, v: lineValue(cfg, s, cls, mode, l.n) }));
+      const bad = scored.filter(x => x.v === 0);
+      const picks = bad.length ? bad : scored.filter(x => missing[0] && missing[0].v - x.v > 0.5).sort((a, b) => a.v - b.v).slice(0, 1);
+      let flagged = 0;
+      picks.forEach((x, i) => {
+        const tgt = missing[Math.min(i, missing.length - 1)]; if (!tgt) return;
+        flagged++;
+        reroll.push({ slot: s.id, name: s.name, item: it.name, line: x.l.label || x.l.n, value: x.l.v, target: tgt.t, chance: cfg.rollChance[tgt.t] || "", bad: x.v === 0, score: (s.w || 1) * (tgt.v - x.v) * (x.v === 0 ? 1 : 0.5) });
+      });
+      if (!flagged && it.bind != null && it.bind < 100)
+        reroll.push({ slot: s.id, name: s.name, item: it.name, bindNext: true, bind: it.bind, score: 0.05 * (s.w || 1) });
+    }
+    enhance.sort((a, b) => b.score - a.score);
+    reroll.sort((a, b) => b.score - a.score);
+    return { enhance, reroll, cls };
+  }
+
+  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, num };
+})(typeof globalThis !== "undefined" ? globalThis : this);
