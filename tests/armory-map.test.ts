@@ -44,3 +44,29 @@ test("character data is never cached at the CDN; cached routes vary on the query
   assert.equal(cacheHeaders(0)["cache-control"], "no-store");
   for (const [name, r] of Object.entries(ROUTES)) if (r.ttl) assert.equal(cacheHeaders(r.ttl)["netlify-vary"], "query", name);
 });
+
+test("item definition: line ranges come from the subStats pool only, never from mainStats", async () => {
+  const { rangesFrom } = await import("../src/lib/engine/armory-map");
+  const def = {
+    subStatRandom: true,
+    mainStats: [{ name: "Attack", minValue: "407", value: "512" }],
+    subStats: [{ name: "Attack", minValue: "10", value: "40" }, { name: "Damage Boost", minValue: "1%", value: "6%" }],
+  };
+  assert.deepEqual(rangesFrom(def), { Attack: { min: 10, max: 40 }, "Damage Boost": { min: 1, max: 6 } });
+  assert.deepEqual(rangesFrom({ subStatRandom: false, subStats: [{ name: "Evasion", minValue: "1", value: "12" }] }), {});
+});
+
+test("Arcana: set and skills are mapped, set is not turned into a stat line", () => {
+  const it = mapItem({ id: 810130001, name: "Chalice of Vigor", grade: "Unique", enchantLevel: 5, exceedLevel: 0, slotPos: 41, slotPosName: "Arcana1" }, {
+    maxEnchantLevel: 5, subSkills: [{ id: 1, name: "Some Skill", level: 3 }],
+    set: { name: "Vigor", equippedCount: 3, bonuses: [{ degree: 2, descriptions: ["Attack +10"] }, { degree: 4, descriptions: ["HP +100"] }] },
+  });
+  assert.deepEqual(it.lines.map(l => `${l.label}=${l.v}`), ["Some Skill=Lv 3"]);
+  assert.deepEqual(it.extra, []);
+  assert.deepEqual(it.set, { name: "Vigor", worn: 3, bonuses: [{ pieces: 2, text: "Attack +10" }, { pieces: 4, text: "HP +100" }] });
+});
+
+test("item request uses exactly the parameters proven tools use (id, enchantLevel, slotPos + character)", async () => {
+  const { ROUTES } = await import("../src/lib/armory/proxy-config");
+  assert.deepEqual([...ROUTES.item.params].sort(), ["characterId", "enchantLevel", "id", "lang", "region", "serverId", "slotPos"]);
+});

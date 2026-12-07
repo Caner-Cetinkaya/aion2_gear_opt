@@ -10,7 +10,7 @@ export const ROUTES: Record<string, Route> = {
   search: { url: "https://api-search.plaync.com/aion2global/search/v2/character", params: ["keyword", "serverId", "region", "page", "size", "localeInfo"], fixed: { localeInfo: LOCALE, page: "1", size: "40" }, ttl: 120 },
   info: { url: "https://aion2.plaync.com/api/character/info", params: CHAR, fixed: { lang: LOCALE }, ttl: 0 },
   equipment: { url: "https://aion2.plaync.com/api/character/equipment", params: CHAR, fixed: { lang: LOCALE }, ttl: 0 },
-  item: { url: "https://aion2.plaync.com/api/character/equipment/item", params: [...CHAR, "id", "slotPos", "enchantLevel", "exceedLevel"], fixed: { lang: LOCALE }, ttl: 0 },
+  item: { url: "https://aion2.plaync.com/api/character/equipment/item", params: [...CHAR, "id", "enchantLevel", "slotPos"], fixed: { lang: LOCALE }, ttl: 0 },
   daevanion: { url: "https://aion2.plaync.com/api/character/daevanion/detail", params: [...CHAR, "boardId"], fixed: { lang: LOCALE }, ttl: 0 },
   itemdef: { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameconst/item`, params: ["id", "enchantLevel", "region", "lang"], fixed: { lang: LOCALE }, ttl: 86400 },
   servers: { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameinfo/servers`, params: ["region", "lang"], fixed: { lang: LOCALE.split("-")[0] }, ttl: 86400 },

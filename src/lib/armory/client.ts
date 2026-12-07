@@ -56,7 +56,7 @@ export async function importCharacter(cfg: Config, region: string, h: Hit, onPro
   const queue = [...pieces];
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let x = queue.shift(); x; x = queue.shift()) {
-      const d = await api("item", { ...base, id: x.id, slotPos: x.slotPos, enchantLevel: x.enchantLevel, exceedLevel: x.exceedLevel }).catch(() => null);
+      const d = await api("item", { ...base, id: x.id, enchantLevel: x.enchantLevel, slotPos: x.slotPos }).catch(() => null);
       if (d) rawLog.push({ [x.slotPosName]: d });
       const it = mapItem(x, d);
       const def = await api("itemdef", { id: x.id, enchantLevel: x.enchantLevel, region }).catch(() => null);

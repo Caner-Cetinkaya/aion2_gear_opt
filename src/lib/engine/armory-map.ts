@@ -7,7 +7,7 @@ export const num = (v: unknown): number => { const n = parseFloat(String(v ?? ""
 const arr = (v: unknown): Json[] => (Array.isArray(v) ? (v as Json[]) : []);
 const str = (v: unknown) => (v == null ? "" : String(v));
 
-const MAPPED = new Set(["subStats", "subSkills", "magicStoneStat", "surpassStats", "mainStats", "godStoneStat", "costumes", "sources", "classNames"]);
+const MAPPED = new Set(["set", "subStats", "subSkills", "magicStoneStat", "surpassStats", "mainStats", "godStoneStat", "costumes", "sources", "classNames"]);
 /** Collects name/value(desc) entries from detail fields we do not know (Arcana fields are unverified), so nothing is silently dropped. */
 function extraLists(d: Json): { k: string; n: string; v: string }[] {
   const out: { k: string; n: string; v: string }[] = [];
@@ -22,6 +22,16 @@ function extraLists(d: Json): { k: string; n: string; v: string }[] {
     }
   }
   return out;
+}
+
+function setOf(v: unknown): Item["set"] {
+  const t = (v && typeof v === "object" ? v : {}) as Json;
+  if (!str(t.name)) return undefined;
+  return {
+    name: str(t.name),
+    worn: t.equippedCount != null ? num(t.equippedCount) : null,
+    bonuses: arr(t.bonuses).map(b => ({ pieces: num(b.degree), text: arr(b.descriptions).map(x => typeof x === "string" ? x : str(x?.desc ?? x?.description ?? x?.name ?? "")).filter(Boolean).join(" · ") })).filter(b => b.text),
+  };
 }
 
 export function mapItem(entry: Json, detail: Json | null): Item {
@@ -49,26 +59,26 @@ export function mapItem(entry: Json, detail: Json | null): Item {
     main: arr(d.mainStats).map(x => ({ n: str(x.name), v: str(x.value) + (x.extra && str(x.extra) !== "0" ? ` (+${str(x.extra)})` : "") })),
     godstones: arr(d.godStoneStat).map(x => ({ n: str(x.name), desc: str(x.desc), icon: str(x.icon) })),
     extra: extraLists(d),
+    set: setOf(d.set),
     ranges: {},
     detail: !!detail,
   };
 }
 
 // Best-effort: {stat -> {min,max}} from an item definition (gameconst/item). Field names NOT confirmed yet.
+// Item definition (gameconst/item): for items with random lines, subStats is the POOL of possible lines,
+// each with minValue (lowest roll) and value (highest roll). Source: github.com/jonboy648/aion2-companion research/gear_data.md
+// (not verified by us live). Only subStats is read: mainStats also has minValue/value but those are base stats, not line ranges.
 export function rangesFrom(def: unknown): Item["ranges"] {
   const out: Item["ranges"] = {};
-  const walk = (o: unknown, depth: number) => {
-    if (!o || typeof o !== "object" || depth > 6) return;
-    if (Array.isArray(o)) { o.forEach(x => walk(x, depth + 1)); return; }
-    const j = o as Json;
-    const n = j.name ?? j.statName, mx = j.maxValue ?? j.max ?? j.valueMax;
-    if (typeof n === "string" && mx != null && num(mx) > 0) {
-      const r = { min: num(j.minValue ?? j.min ?? 0), max: num(mx) };
-      if (!out[n] || r.max > out[n].max) out[n] = r;
-    }
-    Object.values(j).forEach(v => walk(v, depth + 1));
-  };
-  walk(def, 0);
+  const d = (def && typeof def === "object" ? def : {}) as Json;
+  if (d.subStatRandom === false) return out;
+  for (const x of arr(d.subStats)) {
+    const n = str(x.name), lo = x.minValue ?? x.min, hi = x.maxValue ?? x.max ?? (x.minValue != null ? x.value : undefined);
+    if (!n || hi == null || num(hi) <= 0) continue;
+    const r = { min: num(lo ?? 0), max: num(hi) };
+    if (!out[n] || r.max > out[n].max) out[n] = r;
+  }
   return out;
 }
 

@@ -37,6 +37,8 @@ export interface Item {
   godstones?: { n: string; desc: string; icon: string }[];
   /** Any other name/value list in the item detail we do not map yet (e.g. Arcana set effects), shown as-is. */
   extra?: { k: string; n: string; v: string }[];
+  /** Set (Arcana and set gear): name, pieces worn, bonuses. */
+  set?: { name: string; worn: number | null; bonuses: { pieces: number; text: string }[] };
   ranges: Record<string, { min: number; max: number }>;
   detail: boolean;
 }

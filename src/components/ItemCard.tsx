@@ -93,6 +93,13 @@ export function ItemCard({ ctx, slot, it, highlight }: { ctx: Ctx; slot: SlotCfg
 
       {view === "plan" && plan && <RerollPlan ctx={ctx} plan={plan} bind={it.bind} />}
 
+      {it.set && (
+        <div className="rounded bg-surface-2 px-2 py-1.5 text-[11.5px]">
+          <p className="font-semibold text-gold-2">{it.set.name}{it.set.worn != null && <span className="text-mute font-normal"> · {it.set.worn} worn</span>}</p>
+          {it.set.bonuses.map((b, i) => <p key={i} className={it.set!.worn != null && it.set!.worn >= b.pieces ? "text-ink" : "text-mute"}>{b.pieces} pieces: {b.text}</p>)}
+        </div>
+      )}
+
       {(it.stones.length > 0 || it.pvp.length > 0 || !!it.godstones?.length) && (
         <div className="flex flex-wrap gap-1">
           {it.stones.map((m, i) => <span key={i} className="text-[10.5px] px-1.5 py-0.5 rounded bg-surface-2 border border-line" title={`Manastone, ${m.grade}`}><b style={{ color: ctx.cfg.grades[m.grade] || "inherit" }} className="font-semibold">{m.n}</b> {m.v}</span>)}
