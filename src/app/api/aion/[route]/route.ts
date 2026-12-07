@@ -1,30 +1,12 @@
 // Read-only proxy to the public character data of the official AION 2 website (browsers can't call it directly: CORS).
 // Not an official, documented API: endpoints and parameters come from community projects and may change.
-// Only allow-listed routes and parameters are forwarded; responses are cached at the CDN.
+// Only allow-listed routes and parameters are forwarded. Character data is never CDN-cached (see proxy-config.ts).
 import type { NextRequest } from "next/server";
 
-const LOCALE = process.env.AION_LOCALE || "en-US";
-const SITE_LANG = LOCALE.toLowerCase();
-const REGIONS = new Set(["eu", "nae", "naw", "as", "la"]);
-const DEFAULT_REGION = process.env.AION_REGION || "eu";
-const CHAR = ["characterId", "serverId", "region", "lang"];
-
-type Route = { url: string; params: string[]; fixed: Record<string, string>; ttl: number };
-const ROUTES: Record<string, Route> = {
-  search: { url: "https://api-search.plaync.com/aion2global/search/v2/character", params: ["keyword", "serverId", "region", "page", "size", "localeInfo"], fixed: { localeInfo: LOCALE, page: "1", size: "40" }, ttl: 120 },
-  info: { url: "https://aion2.plaync.com/api/character/info", params: CHAR, fixed: { lang: LOCALE }, ttl: 240 },
-  equipment: { url: "https://aion2.plaync.com/api/character/equipment", params: CHAR, fixed: { lang: LOCALE }, ttl: 240 },
-  item: { url: "https://aion2.plaync.com/api/character/equipment/item", params: [...CHAR, "id", "slotPos", "enchantLevel", "exceedLevel"], fixed: { lang: LOCALE }, ttl: 600 },
-  daevanion: { url: "https://aion2.plaync.com/api/character/daevanion/detail", params: [...CHAR, "boardId"], fixed: { lang: LOCALE }, ttl: 240 },
-  itemdef: { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameconst/item`, params: ["id", "enchantLevel", "region", "lang"], fixed: { lang: LOCALE }, ttl: 86400 },
-  servers: { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameinfo/servers`, params: ["region", "lang"], fixed: { lang: LOCALE.split("-")[0] }, ttl: 86400 },
-};
+import { cacheHeaders, DEFAULT_REGION, REGIONS, ROUTES } from "@/lib/armory/proxy-config";
 
 const json = (status: number, body: unknown, ttl = 0) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": ttl ? `public, max-age=60, s-maxage=${ttl}` : "no-store" },
-  });
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...cacheHeaders(ttl) } });
 
 export async function GET(req: NextRequest, ctx: RouteContext<"/api/aion/[route]">) {
   const { route: name } = await ctx.params;

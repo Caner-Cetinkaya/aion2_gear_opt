@@ -10,7 +10,7 @@ export const rawLog: Json[] = [];
 
 async function api(route: string, params: Record<string, unknown>): Promise<Json> {
   const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null).map(([k, v]) => [k, String(v)]));
-  const r = await fetch(`/api/aion/${route}?${qs}`);
+  const r = await fetch(`/api/aion/${route}?${qs}`, { cache: "no-store" });
   const b = await r.json().catch(() => ({ error: "No JSON from the proxy" }));
   if (!r.ok) { rawLog.push({ [route + " failed"]: b }); throw new ArmoryError(b.error || `HTTP ${r.status}`); }
   return b;

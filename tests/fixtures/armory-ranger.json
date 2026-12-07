@@ -1,0 +1,2034 @@
+{
+ "_note": "Real armory responses (Dec 2026) of one Ranger: equipment list and item details, matched to slots by item id (Ring1/Ring2 share an id and are matched in order). No character ids.",
+ "equipmentList": [
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 5,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_WP_BW_0100_T06.png",
+   "id": 110430105,
+   "name": "Splendent Ebony Dragon Lord Bow",
+   "slotPos": 1,
+   "slotPosName": "MainHand"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 4,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Weapon_Guarder_L_012.png",
+   "id": 115030053,
+   "name": "Nuakum Guard",
+   "slotPos": 2,
+   "slotPosName": "SubHand"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Torso.png",
+   "id": 210130053,
+   "name": "Nuakum Breastplate",
+   "slotPos": 5,
+   "slotPosName": "Torso"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Pants.png",
+   "id": 210230053,
+   "name": "Nuakum Greaves",
+   "slotPos": 6,
+   "slotPosName": "Pants"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 1,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Helmet.png",
+   "id": 210330053,
+   "name": "Nuakum Helm",
+   "slotPos": 3,
+   "slotPosName": "Helmet"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Shoulder.png",
+   "id": 210430053,
+   "name": "Nuakum Pauldrons",
+   "slotPos": 4,
+   "slotPosName": "Shoulder"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Gloves.png",
+   "id": 210530053,
+   "name": "Nuakum Gloves",
+   "slotPos": 7,
+   "slotPosName": "Gloves"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 1,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Boots.png",
+   "id": 210630053,
+   "name": "Nuakum Boots",
+   "slotPos": 8,
+   "slotPosName": "Boots"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 1,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Cape.png",
+   "id": 210730053,
+   "name": "Nuakum Cloak",
+   "slotPos": 19,
+   "slotPosName": "Cape"
+  },
+  {
+   "enchantLevel": 3,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Acc_Belt_C_022.png",
+   "id": 215230001,
+   "name": "Noble Belt",
+   "slotPos": 17,
+   "slotPosName": "Belt"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 2,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_NL_0035.png",
+   "id": 310130116,
+   "name": "Splendent Dark Dragon Lord Necklace",
+   "slotPos": 10,
+   "slotPosName": "Necklace"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_ER_0053.png",
+   "id": 310230053,
+   "name": "Enraged Kromede Earrings",
+   "slotPos": 12,
+   "slotPosName": "Earring2"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 2,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_ER_0035.png",
+   "id": 310230118,
+   "name": "Splendent Dark Dragon Lord Earrings",
+   "slotPos": 11,
+   "slotPosName": "Earring1"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 2,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_Ring_0035.png",
+   "id": 310330118,
+   "name": "Splendent Dark Dragon Lord Ring",
+   "slotPos": 13,
+   "slotPosName": "Ring1"
+  },
+  {
+   "enchantLevel": 15,
+   "exceedLevel": 2,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_Ring_0035.png",
+   "id": 310330118,
+   "name": "Splendent Dark Dragon Lord Ring",
+   "slotPos": 14,
+   "slotPosName": "Ring2"
+  },
+  {
+   "enchantLevel": 13,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Acc_Bracelet_R_027.png",
+   "id": 310430047,
+   "name": "Ascension Bracelet",
+   "slotPos": 15,
+   "slotPosName": "Bracelet1"
+  },
+  {
+   "enchantLevel": 10,
+   "exceedLevel": 0,
+   "grade": "Legend",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_Bracelet_0071.png",
+   "id": 310440018,
+   "name": "Liberator Bracelet",
+   "slotPos": 16,
+   "slotPosName": "Bracelet2"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Special",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Acc_Rune_R_002.png",
+   "id": 310900001,
+   "name": "Clash Rune",
+   "slotPos": 24,
+   "slotPosName": "Rune2"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Special",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Acc_Rune_R_002.png",
+   "id": 310900001,
+   "name": "Clash Rune",
+   "slotPos": 23,
+   "slotPosName": "Rune1"
+  },
+  {
+   "enchantLevel": 0,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_EB_EmblemD_MI_abyssshop_L_u_003.png",
+   "id": 311030002,
+   "name": "Fierce Battle Amulet",
+   "slotPos": 22,
+   "slotPosName": "Amulet"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Arcana_Card_Grail_u_PveSet2.png",
+   "id": 810130001,
+   "name": "Chalice of Vigor",
+   "slotPos": 41,
+   "slotPosName": "Arcana1"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Arcana_Card_Parchment_u_PveSet2.png",
+   "id": 810230001,
+   "name": "Parchment of Vigor",
+   "slotPos": 42,
+   "slotPosName": "Arcana2"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Arcana_Card_Compass_u_DefenceSet2.png",
+   "id": 810330002,
+   "name": "Compass of Magic",
+   "slotPos": 43,
+   "slotPosName": "Arcana3"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Arcana_Card_Bell_u_DefenceSet2.png",
+   "id": 810430002,
+   "name": "Bell of Magic",
+   "slotPos": 44,
+   "slotPosName": "Arcana4"
+  },
+  {
+   "enchantLevel": 5,
+   "exceedLevel": 0,
+   "grade": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Arcana_Card_Mirror_u_PveSet2.png",
+   "id": 810530001,
+   "name": "Mirror of Vigor",
+   "slotPos": 45,
+   "slotPosName": "Arcana5"
+  }
+ ],
+ "details": {
+  "MainHand": {
+   "id": 110430105,
+   "name": "Splendent Ebony Dragon Lord Bow",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_WP_BW_0100_T06.png",
+   "level": 102,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "Asmodians",
+   "classNames": [
+    "Ranger"
+   ],
+   "categoryName": "Bow",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "godStoneSlotCount": 1,
+   "costumes": [
+    "Rending Roar (Bow)"
+   ],
+   "subStatCount": 5,
+   "subSkillCountMax": 5,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "minValue": "407",
+     "value": "512",
+     "extra": "174",
+     "exceed": false
+    },
+    {
+     "id": "WeaponAccuracy",
+     "name": "Accuracy",
+     "value": "100",
+     "extra": "0",
+     "exceed": false
+    },
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "value": "100",
+     "extra": "0",
+     "exceed": false
+    }
+   ],
+   "surpassStats": [
+    {
+     "id": "PvPAmplifyDamage",
+     "name": "PvP Damage Boost",
+     "value": "0.5%"
+    }
+   ],
+   "soulBindRate": "100",
+   "subStats": [
+    {
+     "id": "AmplifyWeaponDamage",
+     "name": "Weapon Damage Boost",
+     "value": "9.6%",
+     "added": false
+    },
+    {
+     "id": "AdditionalHitRate",
+     "name": "Multi-hit Chance",
+     "value": "9.6%",
+     "added": false
+    },
+    {
+     "id": "STR",
+     "name": "Might",
+     "value": "32",
+     "added": false
+    },
+    {
+     "id": "AGI",
+     "name": "Precision",
+     "value": "32",
+     "added": false
+    },
+    {
+     "id": "CombatSpeed",
+     "name": "Combat Speed",
+     "value": "13%",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14050000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_005.png",
+     "name": "Drill Dart",
+     "added": true
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Block",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+10",
+     "name": "Block",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+10",
+     "name": "Attack",
+     "grade": "Unique",
+     "slotPos": 1
+    },
+    {
+     "id": "AmplifyFrontAttack",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+30",
+     "name": "Front Attack Damage Boost",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "ArmorDefense",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+100",
+     "name": "Defense",
+     "grade": "Unique",
+     "slotPos": 3
+    }
+   ],
+   "godStoneStat": [
+    {
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Godstone_WP_r_006.png",
+     "name": "Theostone: Nua's Scheme",
+     "desc": "Has a 2% chance to inflict Paralyze for 2s on attack\nEffect Activation Cooldown: 5s\nOnly one Theostone's effect applies when identical Theostones are engraved.",
+     "grade": "Rare",
+     "slotPos": 0
+    }
+   ],
+   "sources": [
+    "Crafting"
+   ],
+   "favorite": false
+  },
+  "SubHand": {
+   "id": 115030053,
+   "name": "Nuakum Guard",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Weapon_Guarder_L_012.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Guard",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "godStoneSlotCount": 1,
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "177",
+     "extra": "146",
+     "exceed": false
+    },
+    {
+     "id": "WeaponAccuracy",
+     "name": "Accuracy",
+     "value": "50",
+     "extra": "0",
+     "exceed": false
+    },
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "value": "50",
+     "extra": "0",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "100",
+   "subStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "40",
+     "added": false
+    },
+    {
+     "id": "AdditionalHitRate",
+     "name": "Multi-hit Chance",
+     "value": "7.3%",
+     "added": false
+    },
+    {
+     "id": "AmplifyAllDamage",
+     "name": "Damage Boost",
+     "value": "5.5%",
+     "added": false
+    },
+    {
+     "id": "CombatSpeed",
+     "name": "Combat Speed",
+     "value": "9.6%",
+     "added": false
+    },
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "value": "58",
+     "added": true
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+10",
+     "name": "Attack",
+     "grade": "Unique",
+     "slotPos": 0
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+50",
+     "name": "HP",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+15",
+     "name": "Critical Hit",
+     "grade": "Unique",
+     "slotPos": 2
+    },
+    {
+     "id": "Evasion",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+7",
+     "name": "Evasion Bonus",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "godStoneStat": [
+    {
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Godstone_WP_r_014.png",
+     "name": "Theostone: Aultross's Promise",
+     "desc": "Has a 10% chance to deal 500 Wind damage to a single target on attack\nEffect Activation Cooldown: 1s\nOnly one Theostone's effect applies when identical Theostones are engraved.",
+     "grade": "Rare",
+     "slotPos": 0
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Torso": {
+   "id": 210130053,
+   "name": "Nuakum Breastplate",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Torso.png",
+   "level": 86,
+   "levelValue": 10,
+   "enchantLevel": 10,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Top",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Breastplate)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "637",
+     "extra": "250",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "344",
+     "extra": "200",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "61.4",
+   "subStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "22",
+     "added": false
+    },
+    {
+     "id": "HardHitResist",
+     "name": "Double Resist",
+     "value": "3.5%",
+     "added": false
+    },
+    {
+     "id": "AmplifyAllDamage",
+     "name": "Damage Boost",
+     "value": "6%",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14770000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_008.png",
+     "name": "Rooting Eye",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "MPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+50",
+     "name": "MP",
+     "grade": "Legend",
+     "slotPos": 0
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+7",
+     "name": "Critical Hit",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+10",
+     "name": "Critical Hit Resist",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+15",
+     "name": "Critical Hit",
+     "grade": "Unique",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Pants": {
+   "id": 210230053,
+   "name": "Nuakum Greaves",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Pants.png",
+   "level": 86,
+   "levelValue": 10,
+   "enchantLevel": 10,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Legs",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Greaves)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "531",
+     "extra": "250",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "258",
+     "extra": "200",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "48.7",
+   "subStats": [
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "value": "33",
+     "added": false
+    },
+    {
+     "id": "HardHitResist",
+     "name": "Double Resist",
+     "value": "3%",
+     "added": false
+    },
+    {
+     "id": "DecreaseDamage",
+     "name": "Damage Tolerance",
+     "value": "10%",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14760000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_012.png",
+     "name": "Unyielding Resolve",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+4",
+     "name": "Attack",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+4",
+     "name": "Attack",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "ArmorDefense",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+75",
+     "name": "Defense",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+13",
+     "name": "Accuracy Bonus",
+     "grade": "Legend",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Helmet": {
+   "id": 210330053,
+   "name": "Nuakum Helm",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Helmet.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Helm",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Helm)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "477",
+     "extra": "375",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "215",
+     "extra": "304",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "91.4",
+   "subStats": [
+    {
+     "id": "DecreaseWeaponDamage",
+     "name": "Weapon Damage Tolerance",
+     "value": "7.3%",
+     "added": false
+    },
+    {
+     "id": "DamageRatio",
+     "name": "Attack increase",
+     "value": "2.1%",
+     "added": false
+    },
+    {
+     "id": "WeaponAccuracy",
+     "name": "Accuracy",
+     "value": "48",
+     "added": false
+    },
+    {
+     "id": "WIS",
+     "name": "Willpower",
+     "value": "17",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+13",
+     "name": "Accuracy Bonus",
+     "grade": "Legend",
+     "slotPos": 0
+    },
+    {
+     "id": "Evasion",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+9",
+     "name": "Evasion Bonus",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+130",
+     "name": "HP",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "MPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+23",
+     "name": "MP",
+     "grade": "Common",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Shoulder": {
+   "id": 210430053,
+   "name": "Nuakum Pauldrons",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Shoulder.png",
+   "level": 86,
+   "levelValue": 10,
+   "enchantLevel": 10,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Pauldrons",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Pauldrons)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "477",
+     "extra": "250",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "215",
+     "extra": "200",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "68.7",
+   "subStats": [
+    {
+     "id": "AmplifyCriticalDamage",
+     "name": "Critical Damage Boost",
+     "value": "12.1%",
+     "added": false
+    },
+    {
+     "id": "AbnormalResistance",
+     "name": "Status Effect Resist",
+     "value": "5%",
+     "added": false
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "16",
+     "added": false
+    },
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "value": "30",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+9",
+     "name": "Critical Hit Resist",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+130",
+     "name": "HP",
+     "grade": "Legend",
+     "slotPos": 1
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+80",
+     "name": "HP",
+     "grade": "Rare",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+13",
+     "name": "Critical Hit",
+     "grade": "Legend",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Gloves": {
+   "id": 210530053,
+   "name": "Nuakum Gloves",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Gloves.png",
+   "level": 86,
+   "levelValue": 10,
+   "enchantLevel": 10,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Gloves",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Gloves)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "424",
+     "extra": "250",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "172",
+     "extra": "200",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "78.4",
+   "subStats": [
+    {
+     "id": "CombatSpeed",
+     "name": "Combat Speed",
+     "value": "6.9%",
+     "added": false
+    },
+    {
+     "id": "DEX",
+     "name": "Dexterity",
+     "value": "20",
+     "added": false
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "14",
+     "added": false
+    },
+    {
+     "id": "Perfect",
+     "name": "Perfect Chance",
+     "value": "3.2%",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+13",
+     "name": "Accuracy Bonus",
+     "grade": "Legend",
+     "slotPos": 0
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+9",
+     "name": "Accuracy Bonus",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+130",
+     "name": "HP",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "Block",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+18",
+     "name": "Block",
+     "grade": "Legend",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Boots": {
+   "id": 210630053,
+   "name": "Nuakum Boots",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Boots.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Shoes",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Boots)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "424",
+     "extra": "375",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "172",
+     "extra": "304",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "97.1",
+   "subStats": [
+    {
+     "id": "MoveSpeed",
+     "name": "Move Speed",
+     "value": "9.7%",
+     "added": false
+    },
+    {
+     "id": "PerfectResist",
+     "name": "Perfect Resist",
+     "value": "3.5%",
+     "added": false
+    },
+    {
+     "id": "Perfect",
+     "name": "Perfect Chance",
+     "value": "4.1%",
+     "added": false
+    },
+    {
+     "id": "DEX",
+     "name": "Dexterity",
+     "value": "28",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+2",
+     "name": "Attack",
+     "grade": "Common",
+     "slotPos": 0
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+13",
+     "name": "Critical Hit",
+     "grade": "Legend",
+     "slotPos": 1
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+80",
+     "name": "HP",
+     "grade": "Rare",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_002.png",
+     "value": "+9",
+     "name": "Critical Hit",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Cape": {
+   "id": 210730053,
+   "name": "Nuakum Cloak",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Equip_AR_L_Idris_01_Cape.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Cloak",
+   "type": "Equip",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Guardian of Honor (Cloak)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "424",
+     "extra": "375",
+     "exceed": false
+    },
+    {
+     "id": "HPMax",
+     "name": "HP",
+     "value": "172",
+     "extra": "304",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "59.6",
+   "subStats": [
+    {
+     "id": "CriticalResist",
+     "name": "Critical Hit Resist",
+     "value": "42",
+     "added": false
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "19",
+     "added": false
+    },
+    {
+     "id": "HardHit",
+     "name": "Double Chance",
+     "value": "1.6%",
+     "added": false
+    },
+    {
+     "id": "CriticalDamageDefense",
+     "name": "Critical Damage Defense",
+     "value": "184",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+3",
+     "name": "Attack",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+10",
+     "name": "Attack",
+     "grade": "Unique",
+     "slotPos": 1
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+15",
+     "name": "Accuracy Bonus",
+     "grade": "Unique",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_MagicStone_A_c_003.png",
+     "value": "+7",
+     "name": "Critical Hit",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Necklace": {
+   "id": 310130116,
+   "name": "Splendent Dark Dragon Lord Necklace",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_NL_0035.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "Asmodians",
+   "categoryName": "Necklace",
+   "type": "Accessory",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Gilded Wings (Necklace)"
+   ],
+   "subStatCount": 5,
+   "subSkillCountMax": 5,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "133",
+     "extra": "72",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "318",
+     "extra": "184",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "100",
+   "subStats": [
+    {
+     "id": "CombatSpeed",
+     "name": "Combat Speed",
+     "value": "4%",
+     "added": false
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "35",
+     "added": false
+    },
+    {
+     "id": "AGI",
+     "name": "Precision",
+     "value": "19",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14740000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_001.png",
+     "name": "Focused Eye",
+     "added": false
+    },
+    {
+     "id": 14750000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_011.png",
+     "name": "Hunter's Resolve",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+9",
+     "name": "Accuracy Bonus",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "Block",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+13",
+     "name": "Block",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+9",
+     "name": "Accuracy Bonus",
+     "grade": "Rare",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+9",
+     "name": "Critical Hit",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Crafting"
+   ],
+   "favorite": false
+  },
+  "Earring2": {
+   "id": 310230053,
+   "name": "Enraged Kromede Earrings",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_ER_0053.png",
+   "level": 86,
+   "levelValue": 10,
+   "enchantLevel": 10,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "All",
+   "categoryName": "Earrings",
+   "type": "Accessory",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Eclipsing Flame (Earrings)"
+   ],
+   "subStatCount": 4,
+   "subSkillCountMax": 4,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "111",
+     "extra": "47",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "265",
+     "extra": "120",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "59.7",
+   "subStats": [
+    {
+     "id": "MPRegen",
+     "name": "Natural MP Regen",
+     "value": "31",
+     "added": false
+    },
+    {
+     "id": "MoveSpeed",
+     "name": "Move Speed",
+     "value": "5.8%",
+     "added": false
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "22",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14760000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_012.png",
+     "name": "Unyielding Resolve",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Evasion",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+6",
+     "name": "Evasion Bonus",
+     "grade": "Common",
+     "slotPos": 0
+    },
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+13",
+     "name": "Critical Hit Resist",
+     "grade": "Legend",
+     "slotPos": 1
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+6",
+     "name": "Critical Hit",
+     "grade": "Common",
+     "slotPos": 2
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+8",
+     "name": "Attack",
+     "grade": "Legend",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Reward Chest",
+    "Expedition",
+    "Sanctuary"
+   ],
+   "favorite": false
+  },
+  "Earring1": {
+   "id": 310230118,
+   "name": "Splendent Dark Dragon Lord Earrings",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_ER_0035.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "Asmodians",
+   "categoryName": "Earrings",
+   "type": "Accessory",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "costumes": [
+    "Gilded Wings (Earrings)"
+   ],
+   "subStatCount": 5,
+   "subSkillCountMax": 5,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "111",
+     "extra": "72",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "265",
+     "extra": "184",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "73",
+   "subStats": [
+    {
+     "id": "MoveSpeed",
+     "name": "Move Speed",
+     "value": "5.3%",
+     "added": false
+    },
+    {
+     "id": "WeaponAccuracy",
+     "name": "Accuracy",
+     "value": "47",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14750000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_011.png",
+     "name": "Hunter's Resolve",
+     "added": false
+    },
+    {
+     "id": 14780000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_013.png",
+     "name": "Melee Fire",
+     "added": false
+    },
+    {
+     "id": 14740000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_Passive_001.png",
+     "name": "Focused Eye",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+50",
+     "name": "HP",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "Block",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+15",
+     "name": "Block",
+     "grade": "Legend",
+     "slotPos": 1
+    },
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+10",
+     "name": "Critical Hit Resist",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+15",
+     "name": "Critical Hit",
+     "grade": "Unique",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Crafting"
+   ],
+   "favorite": false
+  },
+  "Ring1": {
+   "id": 310330118,
+   "name": "Splendent Dark Dragon Lord Ring",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_Ring_0035.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "Asmodians",
+   "categoryName": "Ring",
+   "type": "Accessory",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "subStatCount": 5,
+   "subSkillCountMax": 5,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "88",
+     "extra": "72",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "212",
+     "extra": "184",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "76.1",
+   "subStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "20",
+     "added": false
+    },
+    {
+     "id": "AGI",
+     "name": "Precision",
+     "value": "9",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14340000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_034.png",
+     "name": "Tempest Shot",
+     "added": false
+    },
+    {
+     "id": 14080000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_008.png",
+     "name": "Burst Arrow",
+     "added": false
+    },
+    {
+     "id": 14010000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_002.png",
+     "name": "Deadshot",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+10",
+     "name": "Accuracy Bonus",
+     "grade": "Legend",
+     "slotPos": 0
+    },
+    {
+     "id": "Critical",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+7",
+     "name": "Critical Hit",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+10",
+     "name": "Critical Hit Resist",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "CriticalResist",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+7",
+     "name": "Critical Hit Resist",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Crafting"
+   ],
+   "favorite": false
+  },
+  "Ring2": {
+   "id": 310330118,
+   "name": "Splendent Dark Dragon Lord Ring",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_ACC_Ring_0035.png",
+   "level": 86,
+   "levelValue": 15,
+   "enchantLevel": 15,
+   "storable": true,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "maxExceedEnchantLevel": 5,
+   "raceName": "Asmodians",
+   "categoryName": "Ring",
+   "type": "Accessory",
+   "equipLevel": 45,
+   "magicStoneSlotCount": 4,
+   "subStatCount": 5,
+   "subSkillCountMax": 5,
+   "subStatRandom": true,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "88",
+     "extra": "72",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "212",
+     "extra": "184",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "63.7",
+   "subStats": [
+    {
+     "id": "STR",
+     "name": "Might",
+     "value": "6",
+     "added": false
+    },
+    {
+     "id": "WeaponAccuracy",
+     "name": "Accuracy",
+     "value": "36",
+     "added": false
+    }
+   ],
+   "subSkills": [
+    {
+     "id": 14340000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_034.png",
+     "name": "Tempest Shot",
+     "added": false
+    },
+    {
+     "id": 14020000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_001.png",
+     "name": "Snipe",
+     "added": false
+    },
+    {
+     "id": 14010000,
+     "level": 1,
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/ICON_RA_SKILL_002.png",
+     "name": "Deadshot",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "ArmorDefense",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+40",
+     "name": "Defense",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+9",
+     "name": "Accuracy Bonus",
+     "grade": "Rare",
+     "slotPos": 1
+    },
+    {
+     "id": "Accuracy",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+13",
+     "name": "Accuracy Bonus",
+     "grade": "Legend",
+     "slotPos": 2
+    },
+    {
+     "id": "ArmorDefense",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_002.png",
+     "value": "+40",
+     "name": "Defense",
+     "grade": "Rare",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Crafting"
+   ],
+   "favorite": false
+  },
+  "Bracelet1": {
+   "id": 310430047,
+   "name": "Ascension Bracelet",
+   "grade": "Unique",
+   "gradeName": "Unique",
+   "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Acc_Bracelet_R_027.png",
+   "level": 51,
+   "levelValue": 13,
+   "enchantLevel": 13,
+   "storable": false,
+   "tradable": false,
+   "tradablePersonal": false,
+   "enchantable": true,
+   "surpassable": true,
+   "decomposable": true,
+   "maxEnchantLevel": 15,
+   "raceName": "All",
+   "categoryName": "Bracelet",
+   "type": "Accessory",
+   "equipLevel": 1,
+   "magicStoneSlotCount": 4,
+   "subStatCount": 0,
+   "subSkillCountMax": 0,
+   "subStatRandom": false,
+   "mainStats": [
+    {
+     "id": "WeaponFixingDamage",
+     "name": "Attack",
+     "value": "65",
+     "extra": "37",
+     "exceed": false
+    },
+    {
+     "id": "ArmorDefense",
+     "name": "Defense",
+     "value": "156",
+     "extra": "92",
+     "exceed": false
+    }
+   ],
+   "soulBindRate": "100",
+   "subStats": [
+    {
+     "id": "ArmorEvasion",
+     "name": "Evasion",
+     "minValue": "12",
+     "value": "12",
+     "added": false
+    },
+    {
+     "id": "Critical",
+     "name": "Critical Hit",
+     "minValue": "9",
+     "value": "9",
+     "added": false
+    },
+    {
+     "id": "MPMax",
+     "name": "MP",
+     "minValue": "26",
+     "value": "26",
+     "added": false
+    },
+    {
+     "id": "MPRegen",
+     "name": "Natural MP Regen",
+     "minValue": "9",
+     "value": "9",
+     "added": false
+    }
+   ],
+   "magicStoneStat": [
+    {
+     "id": "MPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+30",
+     "name": "MP",
+     "grade": "Rare",
+     "slotPos": 0
+    },
+    {
+     "id": "ArmorDefense",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+50",
+     "name": "Defense",
+     "grade": "Legend",
+     "slotPos": 1
+    },
+    {
+     "id": "HPMax",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+160",
+     "name": "HP",
+     "grade": "Unique",
+     "slotPos": 2
+    },
+    {
+     "id": "WeaponFixingDamage",
+     "icon": "https://assets.playnccdn.com/static-aion2-gamedata/resources/Icon_Item_Usable_Enchant_SoulStone_A_c_003.png",
+     "value": "+5",
+     "name": "Attack",
+     "grade": "Legend",
+     "slotPos": 3
+    }
+   ],
+   "sources": [
+    "Ascension"
+   ],
+   "favorite": false
+  }
+ }
+}
