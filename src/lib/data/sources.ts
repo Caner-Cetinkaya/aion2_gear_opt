@@ -8,6 +8,7 @@ export const SOURCES = [
   { id: "odealo", title: "odealo: Best stats and manastones per class", url: "https://odealo.com/articles/best-stats-manastones-for-every-class-aion-2-guide", used: "Class PvE priorities (as manastone stats)." },
   { id: "metabot", title: "metabot: Manastone guide", url: "https://metabot.gg/en/aion-2/guides/manastone-guide", used: "Manastone tiers and odds." },
   { id: "gamerblurb", title: "gamerblurb: Gladiator PvE/PvP stats", url: "https://gamerblurb.com/aion-2/aion-2-gladiator-build-guide-pve-pvp-stats", used: "Gladiator PvE/PvP notes." },
+  { id: "aion2tools", title: "Aion-2-tools: Methodology (damage formula, experimental PvP and World PvP model)", url: "https://github.com/sam-t-anderson/Aion-2-tools/blob/main/docs/methodology.md", used: "Which stats count in PvP (PvE/Boss stats excluded, Damage Tolerance vs Damage Boost, Block vs Accuracy, survival stats). Facts only, no code (the project is GPL-3.0). Its PvP model is marked experimental by its author." },
 ];
 
 export const BASIS_LABEL: Record<Basis, string> = {

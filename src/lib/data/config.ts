@@ -3,7 +3,7 @@ import type { Config } from "../types";
 // All game knowledge lives here as data, never in UI components.
 // Every value is tagged in comments as SOURCED, DERIVED or ASSUMPTION. Sources are listed in ./sources.ts.
 export const DEFAULT_CONFIG: Config = {
-  version: 3,
+  version: 4,
   patch: "Global, December 2026 (not tied to a specific patch number)",
   updated: "2026-12-07",
   // SOURCED (gameplay.tips "Ideal Stat Lines"): approximate chance per roll, per stat, not per slot pool.
@@ -45,9 +45,14 @@ export const DEFAULT_CONFIG: Config = {
   modes: [
     { id: "pve", label: "PvE", base: "pve", enabled: true, mult: {}, note: "Per-slot lines are sourced for PvE/raids." },
     { id: "pvp", label: "PvP", base: "pvp", enabled: true,
-      // ASSUMPTION: general PvP advice (accuracy vs evasion/block, status resist, tolerance). PvE damage lines count less.
-      mult: { Accuracy: 1.6, "Damage Tolerance": 1.6, "Move Speed": 1.4, "Status Effect Resist": 1.4, "Critical Hit Resist": 1.3, "Weapon Damage Tolerance": 1.3, "Perfect Resist": 1.2, "Double Resist": 1.2, "Damage Boost": 0.8, "Weapon Damage Boost": 0.85, Skill: 0.8 },
-      note: "PvP weights are assumptions from general advice; no source lists PvP Soul Binding lines per slot." },
+      // Direction DERIVED from Aion-2-tools methodology (damage formula + World PvP model): PvE/Boss stats do not apply to players;
+      // Damage Tolerance is subtracted from the attacker's Damage Boost; Block parries front/side hits (-50%) by Block minus Accuracy, 0.1% a point;
+      // effective HP uses Defense, Crit Resist, Crit Damage Tolerance, Damage Tolerance, PvP Damage Tolerance; Status Resist and Evasion count.
+      // The multiplier SIZES are still ASSUMPTIONS. General damage lines keep full value (the model keeps them in PvP).
+      mult: { "PvE Damage Boost": 0, "Boss Damage Boost": 0, "PvE Attack": 0, "Boss Attack": 0, "PvE Penetration": 0, "Boss Penetration": 0,
+        Accuracy: 1.5, "Damage Tolerance": 1.6, "PvP Damage Tolerance": 1.6, "PvP Damage Boost": 1.4, "Critical Hit Resist": 1.3, "Critical Damage Tolerance": 1.3,
+        "Status Effect Resist": 1.4, "Move Speed": 1.3, Block: 1.2, Evasion: 1.2, Defense: 1.1, "Weapon Damage Tolerance": 1.3, "Perfect Resist": 1.2, "Double Resist": 1.2 },
+      note: "Which stats count in PvP follows the Aion-2-tools model (a community simulator, experimental for PvP). How much more they count is our assumption; no source lists PvP Soul Binding lines per slot." },
     { id: "pve-dps", label: "PvE DPS", base: "pve", enabled: false, mult: {}, note: "Prepared, not tuned." },
     { id: "pve-tank", label: "PvE Tank", base: "pve", enabled: false, mult: {}, note: "Prepared, not tuned." },
     { id: "pve-support", label: "PvE Support", base: "pve", enabled: false, mult: {}, note: "Prepared, not tuned." },
@@ -59,19 +64,19 @@ export const DEFAULT_CONFIG: Config = {
   classes: [
     { id: "ranger", name: "Ranger", weapon: "Bow", role: "Physical ranged DPS",
       mult: { pve: { "Weapon Damage Boost": 1.3, "Critical Damage Boost": 1.2, "Damage Boost": 1.2 }, pvp: { "Move Speed": 1.2, Accuracy: 1.1 } },
-      notes: { pve: "odealo: Front Attack Damage Boost, Weapon Damage Boost, Crit/Damage Boost. Manastones: Front Attack > Weapon > Critical / Damage Boost.", pvp: "No Ranger-specific PvP source found; general PvP weights apply." } },
+      notes: { pve: "odealo: Front Attack Damage Boost, Weapon Damage Boost, Crit/Damage Boost. Manastones: Front Attack > Weapon > Critical / Damage Boost.", pvp: "No Ranger-specific PvP source found; general PvP weights apply. Aion-2-tools assumes fewer attackers on ranged classes, so no extra survival weight." } },
     { id: "gladiator", name: "Gladiator", weapon: "Greatsword", role: "Melee / tank",
-      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2, "Combat Speed": 1.2 }, pvp: { "Combat Speed": 1.2, Accuracy: 1.2 } },
-      notes: { pve: "odealo: Front Attack > Weapon / Critical / Damage Boost. gamerblurb: Combat Speed, Critical Hit, Attack, Multi-hit.", pvp: "gamerblurb: Crit and Combat Speed stay valuable; Accuracy, movement, Crit resist, CC resist and HP gain value." } },
+      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2, "Combat Speed": 1.2 }, pvp: { "Combat Speed": 1.2, Accuracy: 1.2, "Damage Tolerance": 1.15, "Critical Hit Resist": 1.15 } },
+      notes: { pve: "odealo: Front Attack > Weapon / Critical / Damage Boost. gamerblurb: Combat Speed, Critical Hit, Attack, Multi-hit.", pvp: "gamerblurb: Crit and Combat Speed stay valuable; Accuracy, movement, Crit resist, CC resist and HP gain value. Aion-2-tools World PvP model (assumption-based): melee classes are hit by more players at once, so survival lines weigh a little more." } },
     { id: "templar", name: "Templar", weapon: "Longsword + shield", role: "Tank",
-      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.2 } },
-      notes: { pve: "odealo: Front Attack > Weapon / Critical Damage Boost; HP, Defense or Accuracy if survival is the problem.", pvp: "No class-specific PvP source found." } },
+      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.2, "Weapon Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.25, "Critical Hit Resist": 1.15 } },
+      notes: { pve: "odealo: Front Attack > Weapon / Critical Damage Boost; HP, Defense or Accuracy if survival is the problem.", pvp: "No class-specific PvP source found. Aion-2-tools World PvP model (assumption-based): melee classes are hit by more players at once, so survival lines weigh a little more." } },
     { id: "assassin", name: "Assassin", weapon: "Daggers", role: "Melee DPS",
-      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.3, "Weapon Damage Boost": 1.2 }, pvp: { "Critical Damage Boost": 1.2 } },
-      notes: { pve: "odealo: Back Attack > Weapon / Critical / Damage Boost.", pvp: "odealo names PvP Damage Boost mainly for burst builds such as Assassin." } },
+      mult: { pve: { "Double Chance": 1.3, "Critical Damage Boost": 1.3, "Weapon Damage Boost": 1.2 }, pvp: { "Critical Damage Boost": 1.2, "Damage Tolerance": 1.15 } },
+      notes: { pve: "odealo: Back Attack > Weapon / Critical / Damage Boost.", pvp: "odealo names PvP Damage Boost mainly for burst builds such as Assassin. Aion-2-tools World PvP model (assumption-based): melee classes are hit by more players at once, so survival lines weigh a little more." } },
     { id: "chanter", name: "Chanter", weapon: "Staff", role: "Support / melee hybrid",
-      mult: { pve: { "Double Chance": 1.3, "Weapon Damage Boost": 1.2 }, pvp: {} },
-      notes: { pve: "odealo: Double Chance, Front or Back Attack, Weapon Damage Boost.", pvp: "No class-specific PvP source found." } },
+      mult: { pve: { "Double Chance": 1.3, "Weapon Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.15 } },
+      notes: { pve: "odealo: Double Chance, Front or Back Attack, Weapon Damage Boost.", pvp: "No class-specific PvP source found. Aion-2-tools World PvP model (assumption-based): melee classes are hit by more players at once, so survival lines weigh a little more." } },
     { id: "cleric", name: "Cleric", weapon: "Mace", role: "Healer",
       mult: { pve: { Attack: 1.3, "Weapon Damage Boost": 1.2, "Critical Damage Boost": 1.2 }, pvp: { "Damage Tolerance": 1.2 } },
       notes: { pve: "odealo: Attack, Cooldown Reduction, Weapon/Critical Damage Boost.", pvp: "No class-specific PvP source found." } },

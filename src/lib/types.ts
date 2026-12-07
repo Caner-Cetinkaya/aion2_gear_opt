@@ -31,6 +31,12 @@ export interface Item {
   stones: Stone[];
   stoneSlots: number | null;
   pvp: { n: string; v: string }[];
+  /** Base stats (mainStats). Optional so older saved profiles still load. */
+  main?: { n: string; v: string }[];
+  /** Godstones (godStoneStat). */
+  godstones?: { n: string; desc: string; icon: string }[];
+  /** Any other name/value list in the item detail we do not map yet (e.g. Arcana set effects), shown as-is. */
+  extra?: { k: string; n: string; v: string }[];
   ranges: Record<string, { min: number; max: number }>;
   detail: boolean;
 }

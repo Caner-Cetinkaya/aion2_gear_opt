@@ -7,6 +7,23 @@ export const num = (v: unknown): number => { const n = parseFloat(String(v ?? ""
 const arr = (v: unknown): Json[] => (Array.isArray(v) ? (v as Json[]) : []);
 const str = (v: unknown) => (v == null ? "" : String(v));
 
+const MAPPED = new Set(["subStats", "subSkills", "magicStoneStat", "surpassStats", "mainStats", "godStoneStat", "costumes", "sources", "classNames"]);
+/** Collects name/value(desc) entries from detail fields we do not know (Arcana fields are unverified), so nothing is silently dropped. */
+function extraLists(d: Json): { k: string; n: string; v: string }[] {
+  const out: { k: string; n: string; v: string }[] = [];
+  for (const [k, v] of Object.entries(d)) {
+    if (MAPPED.has(k)) continue;
+    const list = Array.isArray(v) ? v : v && typeof v === "object" ? [v] : [];
+    for (const x of list as Json[]) {
+      if (!x || typeof x !== "object") continue;
+      const n = str(x.name ?? x.title ?? x.statName ?? "");
+      const val = str(x.value ?? x.desc ?? x.description ?? "");
+      if (n || val) out.push({ k, n, v: val });
+    }
+  }
+  return out;
+}
+
 export function mapItem(entry: Json, detail: Json | null): Item {
   const d = detail || {};
   const lines = arr(d.subStats).map(x => ({ n: str(x.name), v: str(x.value), added: !!x.added }));
@@ -29,6 +46,9 @@ export function mapItem(entry: Json, detail: Json | null): Item {
     stones: arr(d.magicStoneStat).map(x => ({ n: str(x.name), v: str(x.value), grade: str(x.grade) })),
     stoneSlots: d.magicStoneSlotCount != null ? num(d.magicStoneSlotCount) : null,
     pvp: arr(d.surpassStats).map(x => ({ n: str(x.name), v: str(x.value) })),
+    main: arr(d.mainStats).map(x => ({ n: str(x.name), v: str(x.value) + (x.extra && str(x.extra) !== "0" ? ` (+${str(x.extra)})` : "") })),
+    godstones: arr(d.godStoneStat).map(x => ({ n: str(x.name), desc: str(x.desc), icon: str(x.icon) })),
+    extra: extraLists(d),
     ranges: {},
     detail: !!detail,
   };

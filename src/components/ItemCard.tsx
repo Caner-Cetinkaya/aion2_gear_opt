@@ -31,10 +31,14 @@ export function ItemCard({ ctx, slot, it, highlight }: { ctx: Ctx; slot: SlotCfg
       </header>
 
       <div className="grid grid-cols-[auto_1fr_auto] gap-x-2 gap-y-1 items-center text-[11.5px] text-mute">
-        <span>Enchant</span><Bar value={(Math.min(it.enc, maxE) / maxE) * 100} /><span className="text-ink tabular-nums">+{it.enc}/{maxE}</span>
+        {it.maxE != null
+          ? <><span>Enchant</span><Bar value={(Math.min(it.enc, maxE) / maxE) * 100} /><span className="text-ink tabular-nums">+{it.enc}/{maxE}</span></>
+          : <><span>Enchant</span><span className="text-[11px]" title="Max level comes from the item details, which are missing">max unknown</span><span className="text-ink tabular-nums">+{it.enc}</span></>}
         {it.maxX > 0 && <><span>Breakthrough</span><Bar value={(it.exc / it.maxX) * 100} /><span className="text-ink tabular-nums">{it.exc}/{it.maxX}</span></>}
         {it.bind != null && <><span>Soul Bind</span><Bar value={it.bind} color="bg-[#b98aff]" /><span className="text-ink tabular-nums">{it.bind}%</span></>}
       </div>
+
+      {!!it.main?.length && <p className="text-[11.5px] text-mute">{it.main.map(m => `${m.n} ${m.v}`).join(" · ")}</p>}
 
       {(ideal || plan?.steps.length) && (
         <div className="flex gap-1 text-[11.5px]" role="tablist" aria-label="Card view">
@@ -64,7 +68,8 @@ export function ItemCard({ ctx, slot, it, highlight }: { ctx: Ctx; slot: SlotCfg
             );
           })}
           {missing > 0 && <li className="text-[12px] text-mute px-2">{missing} line{missing > 1 ? "s" : ""} not in the data</li>}
-          {it.lines.length === 0 && missing === 0 && <li className="text-[12px] text-mute px-2">No stat lines.</li>}
+          {it.lines.length === 0 && missing === 0 && <li className="text-[12px] text-mute px-2">{it.detail ? "No stat lines." : "No item details (stats, max level). The armory did not deliver them, or this demo lacks them. Try Refresh."}</li>}
+          {(it.extra || []).map((x, i) => <li key={"x" + i} className="rounded px-2 py-1 bg-surface-2 text-[12.5px] flex gap-2" title={`Field "${x.k}" from the armory, shown unrated (not mapped yet)`}><span className="w-2 h-2 rounded-full shrink-0 bg-neutral mt-1.5" /><span className="min-w-0">{x.n}{x.n && x.v ? ": " : ""}<span className="text-mute">{x.v}</span></span></li>)}
           {ideal && <li className="text-[11.5px] text-gold/90 px-2 pt-1">{ideal.have} of {ideal.n} ideal stat lines</li>}
         </ul>
       )}
@@ -88,9 +93,10 @@ export function ItemCard({ ctx, slot, it, highlight }: { ctx: Ctx; slot: SlotCfg
 
       {view === "plan" && plan && <RerollPlan ctx={ctx} plan={plan} bind={it.bind} />}
 
-      {(it.stones.length > 0 || it.pvp.length > 0) && (
+      {(it.stones.length > 0 || it.pvp.length > 0 || !!it.godstones?.length) && (
         <div className="flex flex-wrap gap-1">
           {it.stones.map((m, i) => <span key={i} className="text-[10.5px] px-1.5 py-0.5 rounded bg-surface-2 border border-line" title={`Manastone, ${m.grade}`}><b style={{ color: ctx.cfg.grades[m.grade] || "inherit" }} className="font-semibold">{m.n}</b> {m.v}</span>)}
+          {(it.godstones || []).map((g, i) => <span key={"g" + i} className="text-[10.5px] px-1.5 py-0.5 rounded bg-surface-2 border border-line" title={g.desc}><b className="font-semibold text-gold-2">{g.n}</b></span>)}
           {it.pvp.map((m, i) => <span key={"p" + i} className="text-[10.5px] px-1.5 py-0.5 rounded bg-surface-2 border border-line text-mute">{m.n} {m.v}</span>)}
         </div>
       )}
