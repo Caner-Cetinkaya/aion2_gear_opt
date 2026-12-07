@@ -17,6 +17,8 @@ const ROUTES = {
   info:      { url: "https://aion2.plaync.com/api/character/info",           params: CHAR, fixed: { lang: LOCALE }, ttl: 240 },
   equipment: { url: "https://aion2.plaync.com/api/character/equipment",      params: CHAR, fixed: { lang: LOCALE }, ttl: 240 },
   item:      { url: "https://aion2.plaync.com/api/character/equipment/item", params: [...CHAR, "id", "slotPos", "enchantLevel", "exceedLevel"], fixed: { lang: LOCALE }, ttl: 600 },
+  // Static item definition (no character). Community notes say it carries the range each rolled stat can have; field names unverified.
+  itemdef:   { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameconst/item`, params: ["id", "enchantLevel", "region", "lang"], fixed: { lang: LOCALE }, ttl: 86400 },
   servers:   { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameinfo/servers`, params: ["region", "lang"], fixed: { lang: LOCALE.split("-")[0] }, ttl: 86400 },
   classes:   { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameinfo/classes`, params: ["region", "lang"], fixed: { lang: LOCALE.split("-")[0] }, ttl: 86400 },
   pcdata:    { url: `https://aion2.plaync.com/${SITE_LANG}/api/gameinfo/pcdata`,  params: ["region", "lang"], fixed: { lang: LOCALE.split("-")[0] }, ttl: 86400 },

@@ -96,6 +96,7 @@
       stones: (Array.isArray(d.magicStoneStat) ? d.magicStoneStat : []).map(x => ({ n: String(x.name ?? ""), v: String(x.value ?? ""), grade: String(x.grade ?? "") })),
       stoneSlots: d.magicStoneSlotCount != null ? num(d.magicStoneSlotCount) : null,
       pvp: (Array.isArray(d.surpassStats) ? d.surpassStats : []).map(x => ({ n: String(x.name ?? ""), v: String(x.value ?? "") })),
+      ranges: {},
       detail: !!detail
     };
   }
@@ -212,6 +213,55 @@
              after: tierOf(cfg, Math.max(low, high)), afterLow: tierOf(cfg, Math.min(low, high)) };
   }
 
+  // Best-effort: find {name -> {min,max}} of rolled stats in an item definition (gameconst/item). Field names are not confirmed,
+  // so this looks for any object that has a name and a max value.
+  function rangesFrom(def) {
+    const out = {};
+    const walk = (o, d) => { if (!o || typeof o !== "object" || d > 6) return;
+      if (Array.isArray(o)) return o.forEach(x => walk(x, d + 1));
+      const n = o.name ?? o.statName, mx = o.maxValue ?? o.max ?? o.valueMax;
+      if (typeof n === "string" && mx != null && num(mx) > 0) { const prev = out[n]; const r = { min: num(o.minValue ?? o.min ?? 0), max: num(mx) }; if (!prev || r.max > prev.max) out[n] = r; }
+      Object.values(o).forEach(v => walk(v, d + 1)); };
+    walk(def, 0); return out;
+  }
+
+  // Per-line verdict for the UI: wanted tier (best/good/fine), bad (reroll), extra, or fixed; plus quality vs. max roll when known.
+  function lineInfo(cfg, slotCfg, it, cls, mode) {
+    const vals = slotCfg.lines.map(t => lineValue(cfg, slotCfg, cls, mode, t)).filter(v => v > 0);
+    const top = Math.max(0, ...vals);
+    return it.lines.map(l => {
+      const r = it.ranges?.[l.n];
+      const quality = r && r.max ? Math.min(1, num(l.v) / r.max) : null;
+      if (l.added) return { state: "extra", quality, max: r?.max };
+      if (!it.random || !slotCfg.lines.length) return { state: "fixed", quality, max: r?.max };
+      const v = lineValue(cfg, slotCfg, cls, mode, l.n);
+      const state = v === 0 ? "bad" : v >= top * 0.66 ? "best" : v >= top * 0.4 ? "good" : "fine";
+      return { state, quality, max: r?.max };
+    });
+  }
+
+  // The ideal set of lines for this piece: the best N wanted lines, N = the item's own line count.
+  function idealLines(cfg, slotCfg, it, cls, mode) {
+    if (!it.random || !slotCfg.lines.length) return null;
+    const n = it.lineCount || it.lines.filter(l => !l.added).length || 4;
+    const ranked = slotCfg.lines.map(t => ({ t, v: lineValue(cfg, slotCfg, cls, mode, t) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+    const pickList = []; for (const x of ranked) { if (pickList.length >= n) break; pickList.push(x); }
+    const own = it.lines.filter(l => !l.added);
+    const lines = pickList.map(x => { const mine = own.find(l => l.n.toLowerCase() === x.t.toLowerCase()); return { t: x.t, have: !!mine, v: mine?.label ? mine.label + " " + mine.v : mine?.v ?? "", max: it.ranges?.[x.t]?.max }; });
+    return { lines, have: lines.filter(l => l.have).length, n: lines.length };
+  }
+
+  // All pieces with a reroll plan, biggest weighted gain first.
+  function upQueue(cfg, gear, clsId, mode) {
+    const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
+    const q = [];
+    for (const s of cfg.slots) { const it = gear[s.id]; if (!it) continue;
+      const p = planItem(cfg, s, it, cls, mode); if (!p || !p.steps.length) continue;
+      const gain = ((p.low + p.high) / 2 - p.now.pct) * (s.w || 1) * Math.min(1, Math.sqrt((p.steps[0].chance || 0) / 5));
+      q.push({ slot: s.id, name: s.name, item: it, plan: p, gain }); }
+    return q.sort((a, b) => b.gain - a.gain);
+  }
+
   // The piece whose reroll plan gains the most (by slot weight).
   function upNext(cfg, gear, clsId, mode) {
     const cls = cfg.classes.find(c => c.id === clsId) || cfg.classes[0];
@@ -237,5 +287,5 @@
     return { pct, tier: tierOf(cfg, pct), items };
   }
 
-  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, scoreItem, scoreGear, planItem, upNext, num };
+  root.GearEngine = { DEFAULT_CONFIG, mapItem, matchClass, lineValue, advise, scoreItem, scoreGear, planItem, upNext, upQueue, lineInfo, idealLines, rangesFrom, num };
 })(typeof globalThis !== "undefined" ? globalThis : this);

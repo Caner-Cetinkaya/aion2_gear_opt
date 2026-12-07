@@ -130,6 +130,27 @@ ol.rs .c{margin-left:auto;color:var(--mute);white-space:nowrap}
 .then{font-size:13px;color:#b9a8ff;font-weight:600}
 details.rp summary{cursor:pointer;font-size:12.5px;color:var(--acc);font-weight:600}
 details.rp[open] summary{margin-bottom:8px}
+.lq{display:grid;gap:4px}
+ul.lines li{flex-wrap:wrap}
+ul.lines li .ck{width:18px;height:18px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 11px Inter,sans-serif;border:1.5px solid #4a4a5e;color:var(--mute)}
+ul.lines li.best .ck,ul.lines li.good .ck{border-color:#57d39a;color:#57d39a}
+ul.lines li.fine .ck{border-color:#8d8ba3}
+ul.lines li.bad .ck{border-color:var(--bad);color:var(--bad)}
+ul.lines li.bad{box-shadow:inset 0 0 0 1px #5a2a2a}
+ul.lines li.extra .ck{border-color:#b98aff;color:#b98aff}
+ul.lines li .lt{font-size:10.5px;font-weight:600;border-radius:6px;padding:0 5px}
+.lt.best{background:#4a3a14;color:#ffd36a}.lt.good{background:#2f2652;color:#c4b5ff}.lt.fine{background:#26262f;color:#bdbbd0}.lt.bad{background:#4a1f1f;color:#ff9a90}
+ul.lines li .qb{flex-basis:100%;height:4px;border-radius:9px;background:#22222f;overflow:hidden;margin:2px 0 1px 26px}
+ul.lines li .qb i{display:block;height:100%;background:linear-gradient(90deg,#ff8a9a,#ffd84d,#5ee0d0,#8f7cff)}
+ul.lines li .mx{color:#5f5d74}
+ul.lines li.miss{opacity:.55}
+.idealf{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#b9a8ff;font-weight:600;padding:6px 10px;border:1px dashed #3a3a50;border-radius:10px}
+.flip{border:1px solid #3a3a50;background:transparent;color:var(--mute);border-radius:8px;padding:2px 8px;font-size:12px}
+.flip:hover{color:var(--ink)}
+.qnav{display:flex;gap:6px;align-items:center;margin-left:auto;align-self:flex-start;font-size:12.5px;color:var(--mute)}
+.qnav button{width:32px;height:32px;border-radius:9px;border:1px solid #3a3a50;background:#1c1c27;font-size:16px;line-height:1}
+.qnav button:disabled{opacity:.35;cursor:default}
+ol.steps li .si{width:28px;height:28px;border-radius:8px;object-fit:cover;border:1.5px solid var(--g,#3a3a50);background:#0c0c12}
 a{color:var(--acc)}
 @media(max-width:640px){form.search{justify-content:stretch}#iname{max-width:none}.items{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}
@@ -210,6 +231,7 @@ const SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 
 let C = LS('a2.cfg.v2') || structuredClone(E.DEFAULT_CONFIG);
 let st = Object.assign({cls: 'ranger', mode: 'pve', gear: {}, region: 'eu', char: null, editing: null}, LS('a2.state.v2') || {});
+const ideal = new Set(); let upIdx = 0;
 const save = () => SS('a2.state.v2', {...st, editing: null});
 const gradeColor = g => C.grades?.[g] || '#5d6d73';
 
@@ -233,10 +255,16 @@ const PART = {enhance: 'Level', lines: 'Lines', bind: 'Bind', stones: 'Stones'};
 function itemCard(s, it, hot, sc, plan){
   const g = gradeColor(it.grade), maxE = it.maxE ?? 15, maxX = it.maxX ?? 0;
   const editing = st.editing === s.id;
-  const lines = it.lines.map(l => {
-    const cls = (!it.random || !s.lines.length) ? '' : lineState(s, l);
-    return `<li class="${cls}"><span class="d"></span>${l.icon ? `<img src="${esc(l.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${esc(l.label || l.n)}${l.added ? ' <small>extra</small>' : ''}<span class="v">${esc(l.v)}</span></li>`;
+  const info = E.lineInfo(C, s, it, C.classes.find(c => c.id === st.cls), st.mode);
+  const MARK = {best: '✓', good: '✓', fine: '~', bad: '✕', extra: '+', fixed: '·'};
+  const LT = {best: 'Best', good: 'Good', fine: 'Fine', bad: 'Reroll'};
+  const lines = it.lines.map((l, i) => { const f = info[i] || {state: 'fixed'};
+    return `<li class="${f.state}"><span class="ck">${MARK[f.state]}</span>${l.icon ? `<img src="${esc(l.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<span>${esc(l.label || l.n)}</span>${LT[f.state] ? `<span class="lt ${f.state}">${LT[f.state]}</span>` : ''}${l.added ? ' <small>extra</small>' : ''}<span class="v">${esc(l.v)}${f.max ? `<span class="mx"> / ${esc(f.max)}${/%/.test(l.v) ? '%' : ''}</span> · ${Math.round(f.quality * 100)}%` : ''}</span>${f.quality != null ? `<span class="qb"><i style="width:${Math.round(f.quality * 100)}%"></i></span>` : ''}</li>`;
   }).join('');
+  const idl = E.idealLines(C, s, it, C.classes.find(c => c.id === st.cls), st.mode);
+  const showIdeal = idl && ideal.has(s.id);
+  const idealList = showIdeal ? idl.lines.map(x => `<li class="${x.have ? 'best' : 'miss'}"><span class="ck">${x.have ? '✓' : ''}</span><span>${esc(x.t)}</span><span class="v">${x.have ? esc(x.v) : 'missing'}${x.max ? `<span class="mx"> / ${esc(x.max)}</span>` : ''}</span></li>`).join('') : '';
+  const idealFoot = idl ? `<div class="idealf"><span>${showIdeal ? 'Ideal ' + esc(C.classes.find(c => c.id === st.cls)?.name || '') + ' ' + esc(s.name) + ': yours has ' + idl.have + ' of ' + idl.n : idl.have + ' of ' + idl.n + ' ideal lines'}</span><button class="flip" data-ideal="${esc(s.id)}">${showIdeal ? '⟲ Yours' : '⟲ Ideal'}</button></div>` : '';
   const missingN = it.lineCount != null ? Math.max(0, it.lineCount - it.lines.filter(l => !l.added).length) : 0;
   return `<article class="item${hot ? ' hot' : ''}" style="--g:${g}" id="it-${esc(s.id)}">
     <div class="ih"><div class="ico">${it.icon ? `<img src="${esc(it.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${esc(s.name[0])}</span>`}<span class="lv">+${it.enc}${it.exc ? ' ★' + it.exc : ''}</span></div>
@@ -248,7 +276,7 @@ function itemCard(s, it, hot, sc, plan){
       ${maxX ? `<span>Breakthrough</span><div class="m"><i style="width:${Math.min(100, it.exc / maxX * 100)}%"></i></div><em>${it.exc}/${maxX}</em>` : ''}
       ${it.bind != null ? `<span>Soul Bind</span><div class="m b"><i style="width:${Math.min(100, it.bind)}%"></i></div><em>${it.bind}%</em>` : ''}
     </div>
-    ${editing ? editor(s, it) : (lines || missingN ? `<ul class="lines">${lines}${missingN ? `<li><span class="d"></span><span style="color:var(--mute)">${missingN} line${missingN > 1 ? 's' : ''} not in the data</span></li>` : ''}</ul>` : '')}
+    ${editing ? editor(s, it) : showIdeal ? `<ul class="lines">${idealList}</ul>${idealFoot}` : (lines || missingN ? `<ul class="lines">${lines}${missingN ? `<li><span class="ck"></span><span style="color:var(--mute)">${missingN} line${missingN > 1 ? 's' : ''} not in the data</span></li>` : ''}</ul>${idealFoot}` : '')}
     ${plan && plan.steps.length && !editing ? `<details class="rp"><summary>Reroll plan: ${esc(plan.now.tier)} → ${esc(plan.after)}</summary>${planHtml(plan, it)}</details>` : ''}
     ${it.stones.length ? `<div class="stones">${it.stones.map(m => `<span style="--sg:${gradeColor(m.grade)}"><b>${esc(m.n)}</b> ${esc(m.v)}</span>`).join('')}</div>` : ''}
     ${it.pvp?.length ? `<div class="stones">${it.pvp.map(m => `<span>${esc(m.n)} ${esc(m.v)}</span>`).join('')}</div>` : ''}
@@ -272,11 +300,13 @@ function planHtml(p, it){
     ${p.bindNext ? `<div class="then">✦ Then bind it fully (now ${esc(it.bind)}%).</div>` : ''}
   </div>`;
 }
-function upHtml(u, sg){
-  if (!u) return '';
+function upHtml(q, sg){
+  if (!q.length) return '';
+  upIdx = Math.min(Math.max(0, upIdx), q.length - 1); const u = q[upIdx];
   const it = u.item, p = u.plan;
   return `<section class="up" aria-label="Up next"><div class="ih"><div class="ico" style="--g:${gradeColor(it.grade)}">${it.icon ? `<img src="${esc(it.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${esc(u.name[0])}</span>`}<span class="lv">+${it.enc}${it.exc ? ' ★' + it.exc : ''}</span></div>
-    <div class="nm"><span class="lab">Up next</span><b style="color:var(--ink)">${esc(it.name || u.name)} <span style="font-weight:500;color:var(--mute)">${esc(p.now.tier)} ${p.now.pct} → </span><span style="color:#ffd36a">${esc(p.after)} ${p.low === p.high ? p.high : p.low + ' to ' + p.high}</span></b><span>${esc(u.name)} · biggest gain from rerolling, weighted by slot</span></div></div>
+    <div class="nm"><span class="lab">Up next</span><b style="color:var(--ink)">${esc(it.name || u.name)} <span style="font-weight:500;color:var(--mute)">${esc(p.now.tier)} ${p.now.pct} → </span><span style="color:#ffd36a">${esc(p.after)} ${p.low === p.high ? p.high : p.low + ' to ' + p.high}</span></b><span>${esc(u.name)} · ${upIdx === 0 ? 'biggest gain from rerolling, weighted by slot' : 'number ' + (upIdx + 1) + ' in the queue'}</span></div>
+    <div class="qnav"><button data-q="-1" aria-label="Previous item" ${upIdx === 0 ? 'disabled' : ''}>‹</button><span>${upIdx + 1} / ${q.length}</span><button data-q="1" aria-label="Next item" ${upIdx >= q.length - 1 ? 'disabled' : ''}>›</button></div></div>
     ${planHtml(p, it)}</section>`;
 }
 function editor(s, it){
@@ -303,7 +333,7 @@ function render(){
   const hotIds = new Set([a.enhance[0]?.slot, ...a.reroll.slice(0, 3).map(r => r.slot)]);
   const has = Object.keys(st.gear).length;
   const groups = [...new Set(C.slots.map(s => s.group))];
-  $('gear').innerHTML = has ? upHtml(E.upNext(C, st.gear, st.cls, st.mode), sg) + groups.map(gname => {
+  $('gear').innerHTML = has ? upHtml(E.upQueue(C, st.gear, st.cls, st.mode), sg) + groups.map(gname => {
     const cards = C.slots.filter(s => s.group === gname && st.gear[s.id]).map(s => itemCard(s, st.gear[s.id], hotIds.has(s.id), sg.items[s.id], E.planItem(C, s, st.gear[s.id], a.cls, st.mode))).join('');
     return cards ? `<section class="group"><h2>${esc(gname)}</h2><div class="items">${cards}</div></section>` : '';
   }).join('') + `<p style="margin-top:18px"><button class="btn ghost" id="clear">Clear gear</button></p>`
@@ -312,10 +342,11 @@ function render(){
   const bisN = Object.values(sg.items).filter(x => x.maxed).length, scored = Object.values(sg.items).filter(x => x.pct != null).length;
   $('overall').innerHTML = has ? `<div class="tier big ${tcls(sg.tier)}">${esc(sg.tier)}</div><div><div class="pc">${sg.pct}<span style="font-size:15px;color:var(--mute)"> / 100</span></div><p>Gear score for ${esc(a.cls.name)} ${esc(C.modes[st.mode].label)} · ${bisN} of ${scored} pieces BIS</p></div>` : '';
   $('upn').textContent = a.enhance.length; $('rrn').textContent = a.reroll.length;
-  $('up').innerHTML = a.enhance.slice(0, 5).map((x, i) => `<li data-go="${esc(x.slot)}"><span class="k">${i + 1}</span><div><b>${esc(x.name)}</b> ${esc(x.next)}<p>${esc(x.item ? x.item + ' · ' : '')}${esc(x.why)}</p></div></li>`).join('') || '<li class="empty">Nothing left to enhance.</li>';
+  const icoOf = id => { const it = st.gear[id]; return it?.icon ? `<img class="si" style="--g:${gradeColor(it.grade)}" src="${esc(it.icon)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=k>•</span>'">` : '<span class="k">•</span>'; };
+  $('up').innerHTML = a.enhance.slice(0, 5).map((x, i) => `<li data-go="${esc(x.slot)}">${icoOf(x.slot)}<div><b>${esc(x.name)}</b> ${esc(x.next)}<p>${esc(x.item ? x.item + ' · ' : '')}${esc(x.why)}</p></div></li>`).join('') || '<li class="empty">Nothing left to enhance.</li>';
   $('rr').innerHTML = a.reroll.slice(0, 6).map((x, i) => x.bindNext
-    ? `<li data-go="${esc(x.slot)}"><span class="k">${i + 1}</span><div><b>${esc(x.name)}</b>: Bind<p>Lines look good. Soul Bind ${esc(x.bind)}% → 100% unlocks an extra line for 2 Philosopher's Stones. <span class="tag t-src">sourced</span></p></div></li>`
-    : `<li data-go="${esc(x.slot)}"><span class="k">${i + 1}</span><div><b>${esc(x.name)}</b>: ${esc(x.line)} <span style="color:var(--mute)">${esc(x.value)}</span><p>${x.bad ? 'Not a wanted line here.' : 'Weakest wanted line.'} Aim for <b>${esc(x.target)}</b>${x.chance ? ` (roll ${esc(x.chance)})` : ''}. Sync with same-grade stones or gear only.</p></div></li>`).join('')
+    ? `<li data-go="${esc(x.slot)}">${icoOf(x.slot)}<div><b>${esc(x.name)}</b>: Bind<p>Lines look good. Soul Bind ${esc(x.bind)}% → 100% unlocks an extra line for 2 Philosopher's Stones. <span class="tag t-src">sourced</span></p></div></li>`
+    : `<li data-go="${esc(x.slot)}">${icoOf(x.slot)}<div><b>${esc(x.name)}</b>: ${esc(x.line)} <span style="color:var(--mute)">${esc(x.value)}</span><p>${x.bad ? 'Not a wanted line here.' : 'Weakest wanted line.'} Aim for <b>${esc(x.target)}</b>${x.chance ? ` (roll ${esc(x.chance)})` : ''}. Sync with same-grade stones or gear only.</p></div></li>`).join('')
     || '<li class="empty">' + (has ? 'No reroll needed for this class and mode.' : 'Import or add gear first.') + '</li>';
   const c = a.cls;
   $('tips').innerHTML = `<h2>${esc(c.name)} · ${esc(C.modes[st.mode].label)}</h2><p>${esc(c.notes?.[st.mode] || '')}</p><p>${esc(st.mode === 'pvp' ? C.modes.pvp.src : C.classNote)}</p>`;
@@ -327,6 +358,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, li[data-go]'); if (!b) return;
   if (b.dataset.c) { st.cls = b.dataset.c; render(); }
   else if (b.dataset.m) { st.mode = b.dataset.m; render(); }
+  else if (b.dataset.q) { upIdx += +b.dataset.q; render(); }
+  else if (b.dataset.ideal) { ideal.has(b.dataset.ideal) ? ideal.delete(b.dataset.ideal) : ideal.add(b.dataset.ideal); render(); }
   else if (b.dataset.edit) { st.editing = st.editing === b.dataset.edit ? null : b.dataset.edit; render(); }
   else if (b.dataset.go) { const el = $('it-' + b.dataset.go); el?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); }
   else if (b.id === 'manual') { for (const s of C.slots) if (s.group !== 'Other') st.gear[s.id] = blank(s); render(); }
@@ -397,7 +430,9 @@ async function importChar(h){
     await Promise.all(Array.from({length: 4}, async () => { for (let x; (x = queue.shift());) {
       const d = await api('item', {...base, id: x.id, slotPos: x.slotPos, enchantLevel: x.enchantLevel, exceedLevel: x.exceedLevel}).catch(() => null);
       if (d) raw.push({[x.slotPosName]: d});
-      gear[x.slotPosName] = E.mapItem(x, d); done++; msg(`Loading gear ${done}/${pieces.length}…`);
+      gear[x.slotPosName] = E.mapItem(x, d);
+      const def = await api('itemdef', {id: x.id, enchantLevel: x.enchantLevel, region: $('ireg').value}).catch(() => null);
+      if (def) { raw.push({[x.slotPosName + ' definition']: def}); gear[x.slotPosName].ranges = E.rangesFrom(def); } done++; msg(`Loading gear ${done}/${pieces.length}…`);
     } }));
     st.gear = gear; st.editing = null; showRaw(); render();
     const miss = pieces.filter(x => !gear[x.slotPosName].detail).length;
