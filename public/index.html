@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aion 2 Gear Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm, a tool you keep open next to the game client.
+   IDEA: the in-game character equipment window, read like a mentor's annotated checklist.
+   PICTURE: the paper-doll gear grid itself, every slot a tile you fill in; the verdict panel beside it.
+   COLOUR and TYPE: abyss teal field, pale aether mint, heroic orange accent (orange = top gear grade); Cinzel titles, Inter body.
+   LAYOUT: modest title strip with class + mode controls, then gear grid left / verdict right, then config + sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5f3,#0b1d1e);--panel:light-dark(#ffffff,#122a2b);--field:light-dark(#0f3b3a,#0f3b3a);
+--ink:light-dark(#11201f,#e4f1ee);--mute:light-dark(#4d6461,#9db8b3);--line:light-dark(#c9dbd7,#244544);
+--acc:#e8742a;--accInk:light-dark(#a8480c,#ffad72);--good:light-dark(#1d7a52,#5fd39a);--warn:light-dark(#9b6a00,#f0c35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{background:var(--field);color:#e8f4f1;padding:22px max(4vw,16px) 18px}
+.top h1{font-size:clamp(28px,4vw,40px)}
+.top p{margin:6px 0 14px;color:#b9d6d0;max-width:70ch;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2f6564;background:#0b2e2d;color:#d6ece7;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b0d03;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.slot.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.slot h3{font-size:15px;display:flex;justify-content:space-between;gap:6px}
+.slot h3 small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.row{display:flex;gap:6px;margin-top:6px}
+select,input{font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:36px;padding:2px 6px;width:100%}
+.row label{font-size:13px;color:var(--mute);flex:1}
+.lines select{margin-top:4px;font-size:14px}
+.lines select.bad{border-color:var(--warn)}.lines select.ok{border-color:var(--good)}
+aside{position:sticky;top:12px;display:grid;gap:14px}
+@media(max-width:900px){aside{position:static;order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:22px;margin-bottom:10px}
+ol.res{margin:0;padding-left:22px}ol.res li{margin-bottom:10px}
+ol.res b{color:var(--accInk)}
+.why{display:block;font-size:13.5px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-left:4px;vertical-align:1px}
+.t-src{color:var(--good)}.t-der{color:var(--warn)}.t-asm{color:var(--accInk)}
+.empty{color:var(--mute);font-size:14px}
+.tips{font-size:14px}.tips p{margin:4px 0}
+section{margin-top:28px}
+section h2{font-size:24px;margin-bottom:8px}
+textarea{width:100%;min-height:340px;font:13px/1.45 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btns button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btns button.pri{background:var(--acc);border-color:var(--acc);color:#1b0d03}
+.imp .btns{margin:6px 0 0}#ihits li{list-style:none;margin:4px 0}#ihits button{width:100%;text-align:left;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:15px Inter,sans-serif;cursor:pointer}
+#msg{font-size:14px;color:var(--mute)}
+.src li{margin-bottom:4px;font-size:14.5px}
+a{color:var(--accInk)}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Aion 2 Gear Advisor</h1>
+  <p>Enter your gear. The panel tells you which piece to enhance next and which Soul Binding line to reroll next, for your class and PvE or PvP. Every priority says whether it is sourced, derived or assumed.</p>
+  <div class="ctl">
+    <div class="seg" id="classes" role="group" aria-label="Class"></div>
+    <div class="seg" id="modes" role="group" aria-label="Mode"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="main">
+    <div>
+      <div class="grid" id="gear"></div>
+      <p class="note">Your gear entries are saved in this browser only. Line colours: green = wanted on this slot for your class/mode, yellow = reroll candidate.</p>
+    </div>
+    <aside>
+      <div class="card"><h2>Import character</h2>
+        <form id="imp" class="imp"><div class="row"><label>Character name<input id="iname" required autocomplete="off"></label></div>
+        <div class="row"><label>Server<select id="isrv"><option value="">Any server</option></select></label><label>Region<input id="ireg" placeholder="optional"></label></div>
+        <div class="btns"><button class="pri" type="submit">Search</button></div></form>
+        <ul class="res" id="ihits"></ul><p class="note" id="imsg">Reads public data from the official AION 2 site via this site's proxy. Lines it can't match stay as they were; check them.</p>
+        <details><summary class="note">Raw data (for fixing the mapping)</summary><textarea id="iraw" readonly style="min-height:160px"></textarea></details></div>
+      <div class="card"><h2>Enhance next</h2><ol class="res" id="up"></ol></div>
+      <div class="card"><h2>Reroll next</h2><ol class="res" id="rr"></ol></div>
+      <div class="card tips"><h2>Class notes</h2><div id="tips"></div></div>
+    </aside>
+  </div>
+
+  <section>
+    <h2>How the advice is computed</h2>
+    <p><b>Enhance next:</b> each slot gets a score = slot weight × remaining levels ÷ maximum level (grade cap + Amplify levels). Highest score first. Slot weights are an <span class="tag t-asm">assumption</span> (weapon highest), editable below.</p>
+    <p><b>Reroll next:</b> each slot has a sourced priority list of good Soul Binding lines. A line's value = its position in that list × your class/mode multiplier. A line that is not on the list (or "Other") is a reroll candidate; its urgency = slot weight × value of the best line you are still missing on that slot. The listed roll chance tells you how much of a long shot that target is. Once all lines are good, the advice switches to <b>Bind</b> (raise Soul Binding rate).</p>
+  </section>
+
+  <section>
+    <h2>Edit the data</h2>
+    <p>All classes, slots, stat lists, caps and weights live in this JSON. Change anything that is wrong, then press Apply. Your version is kept in this browser; Copy it to keep it elsewhere.</p>
+    <div class="btns"><button class="pri" id="apply">Apply</button><button id="copy">Copy JSON</button><button id="reset">Reset to defaults</button><span id="msg" role="status"></span></div>
+    <textarea id="cfg" spellcheck="false" aria-label="Configuration JSON"></textarea>
+  </section>
+
+  <section>
+    <h2>Sources and confidence</h2>
+    <ul class="src" id="srcs"></ul>
+    <p class="note">Status of research: December 2026. Guides from third-party sites, not official NCSoft data. Values may differ between Korean and Global servers and change with patches.</p>
+  </section>
+</div>
+
+<script>
+{
+const DEFAULT = {
+  "version": 1,
+  "grades": {
+    "unique": {"label": "Yellow / Unique", "cap": 15, "src": "gameplay.tips enhancement"},
+    "heroic": {"label": "Orange / Heroic", "cap": 20, "src": "gameplay.tips enhancement"}
+  },
+  "amplifyLevels": 5,
+  "linesPerSlot": 4,
+  "linesPerSlotNote": "ASSUMPTION: number of Soul Binding lines per item not confirmed by a source",
+  "rollChance": {"Damage Boost":"~2-3%","Combat Speed":"~2-4%","Weapon Damage Boost":"~4%","Might":"~2-5%","Multi-hit Chance":"~5%","Precision":"~2-6%","Attack":"~4-8%","Double Chance":"~1%","Attack Increase":"~1%","Perfect Chance":"~1%","Critical Damage Boost":"~3%","Damage Tolerance":"~3%","Movement Speed":"~2-3%","Accuracy":"~6%"},
+  "slots": [
+    {"id":"weapon","name":"Weapon","w":3,"lines":["Damage Boost","Combat Speed","Weapon Damage Boost","Might","Multi-hit Chance","Precision","Attack"]},
+    {"id":"guard","name":"Guard","w":2,"lines":["Damage Boost","Combat Speed","Weapon Damage Boost","Might","Multi-hit Chance","Precision","Attack"]},
+    {"id":"helmet","name":"Helmet","w":1,"lines":["Double Chance","Attack Increase","Attack","Passive skill"]},
+    {"id":"cloak","name":"Cloak","w":1,"lines":["Double Chance","Attack Increase","Perfect Chance","Attack","Passive skill"]},
+    {"id":"shoulder","name":"Shoulder","w":1,"lines":["Double Chance","Critical Damage Boost","Attack","Passive skill"]},
+    {"id":"chest","name":"Chest","w":1.2,"lines":["Perfect Chance","Damage Boost","Attack","Passive skill"]},
+    {"id":"pants","name":"Pants","w":1.1,"lines":["Attack Increase","Perfect Chance","Damage Tolerance","Attack","Passive skill"]},
+    {"id":"gloves","name":"Gloves","w":1,"lines":["Perfect Chance","Combat Speed","Attack","Passive skill"]},
+    {"id":"shoes","name":"Shoes","w":1,"lines":["Perfect Chance","Movement Speed","Attack","Passive skill"]},
+    {"id":"necklace","name":"Necklace","w":0.9,"lines":["Combat Speed","Might","Attack","Passive skill","Accuracy"]},
+    {"id":"earring1","name":"Earring 1","w":0.8,"lines":["Movement Speed","Might","Precision","Attack","Passive skill","Accuracy"]},
+    {"id":"earring2","name":"Earring 2","w":0.8,"lines":["Movement Speed","Might","Precision","Attack","Passive skill","Accuracy"]},
+    {"id":"ring1","name":"Ring 1","w":0.8,"lines":["Might","Precision","Attack","Active skill"]},
+    {"id":"ring2","name":"Ring 2","w":0.8,"lines":["Might","Precision","Attack","Active skill"]},
+    {"id":"bracelet","name":"Bracelet","w":0.7,"lines":["Illusion","Wisdom","Destruction","Time","Justice","Space"]},
+    {"id":"brooch","name":"Brooch","w":0.7,"lines":["Might","Precision","Accuracy","Constitution","Critical","Block"]}
+  ],
+  "slotNote": "Slot list and per-slot line priorities: gameplay.tips 'Ideal Stat Lines' (PvE/raid focus). Earring and ring counts (2 each) and all slot weights 'w' are ASSUMPTIONS.",
+  "modes": {
+    "pve": {"label":"PvE","mult":{},"src":"No general change"},
+    "pvp": {"label":"PvP","mult":{"Accuracy":1.6,"Damage Tolerance":1.6,"Movement Speed":1.4,"Constitution":1.3,"Block":1.2,"Passive skill":0.8},
+            "src":"DERIVED: sources only name general PvP needs (PvP accuracy vs evasion/block, status resist, tolerance/defense); no source gives PvP Soul Binding lines per slot"}
+  },
+  "classes": [
+    {"id":"gladiator","name":"Gladiator","weapon":"Greatsword","role":"Melee / tank",
+     "pve":{"Double Chance":1.3,"Critical Damage Boost":1.2,"Weapon Damage Boost":1.2,"Combat Speed":1.2},
+     "pvp":{"Combat Speed":1.2,"Accuracy":1.2},
+     "notes":{"pve":"Manastones: Front Attack > Weapon / Critical / Damage Boost (odealo). Another guide (gamerblurb) names Combat Speed, Critical Hit, Attack, Multi-hit for PvE.","pvp":"gamerblurb: keep Crit and Combat Speed; Accuracy, movement, Crit resist, CC resist and HP gain value (no ranking given)."}},
+    {"id":"templar","name":"Templar","weapon":"Longsword + shield","role":"Tank",
+     "pve":{"Double Chance":1.3,"Critical Damage Boost":1.2,"Weapon Damage Boost":1.2,"Block":1.3},
+     "pvp":{"Block":1.3,"Damage Tolerance":1.2},
+     "notes":{"pve":"Manastones: Front Attack > Weapon / Critical Damage Boost (odealo). If you die: HP, Defense or Accuracy. Tank stones: Block > Defense > HP (metabot).","pvp":"No class-specific PvP source found."}},
+    {"id":"assassin","name":"Assassin","weapon":"Daggers","role":"Melee DPS",
+     "pve":{"Double Chance":1.3,"Critical Damage Boost":1.3,"Weapon Damage Boost":1.2},
+     "pvp":{"Critical Damage Boost":1.2},
+     "bracelet":["Illusion","Wisdom","Destruction","Time","Justice","Death"],
+     "notes":{"pve":"Manastones: Back Attack > Weapon / Critical / Damage Boost (odealo). Bracelet: take Death instead of Space (gameplay.tips).","pvp":"PvP Damage Boost is named mainly for burst builds such as Assassin (odealo); that stat comes from Superior Abyssal manastones."}},
+    {"id":"ranger","name":"Ranger","weapon":"Bow","role":"Physical ranged DPS",
+     "pve":{"Weapon Damage Boost":1.3,"Critical Damage Boost":1.2,"Damage Boost":1.2},
+     "pvp":{"Movement Speed":1.2},
+     "notes":{"pve":"Manastones: Front Attack > Weapon > Critical / Damage Boost (odealo).","pvp":"No class-specific PvP source found."}},
+    {"id":"chanter","name":"Chanter","weapon":"Staff","role":"Support / melee hybrid",
+     "pve":{"Double Chance":1.3,"Weapon Damage Boost":1.2},
+     "pvp":{},
+     "notes":{"pve":"Manastones: Front/Back Attack > Weapon Damage Boost (odealo). Support stones: HP and Defense (metabot).","pvp":"No class-specific PvP source found."}},
+    {"id":"cleric","name":"Cleric","weapon":"Mace","role":"Healer",
+     "pve":{"Attack":1.3,"Weapon Damage Boost":1.2,"Critical Damage Boost":1.2},
+     "pvp":{"Damage Tolerance":1.2,"Constitution":1.2},
+     "notes":{"pve":"Odealo: Attack, Cooldown Reduction, Weapon/Critical Damage Boost. Manastones: Weapon / Critical > Damage / Front Attack Boost.","pvp":"No class-specific PvP source found."}},
+    {"id":"sorcerer","name":"Sorcerer","alt":"listed as 'Wizard' by mein-mmo","weapon":"Grimoire","role":"Magic ranged DPS",
+     "pve":{"Weapon Damage Boost":1.3,"Critical Damage Boost":1.2},
+     "pvp":{"Movement Speed":1.2},
+     "notes":{"pve":"Odealo: Weapon Damage Boost, Front/Critical Damage Boost, Cooldown Reduction. Manastones: Weapon > Front / Critical Damage Boost.","pvp":"No class-specific PvP source found."}},
+    {"id":"spiritmaster","name":"Spiritmaster","alt":"listed as 'Summoner' by mein-mmo","weapon":"Orb","role":"Magic ranged DPS, pets / DoTs",
+     "pve":{"Double Chance":1.3,"Damage Boost":1.2,"Critical Damage Boost":1.2,"Accuracy":1.2},
+     "pvp":{},
+     "notes":{"pve":"Odealo: Double Chance, damage multipliers, Crit and enough Accuracy.","pvp":"No class-specific PvP source found."}}
+  ],
+  "classNote": "Class multipliers are DERIVED: odealo lists PvE priorities mostly as manastone stats; I mapped them onto matching Soul Binding lines (e.g. 'Double Chance', 'Critical Damage Boost'). PvP multipliers are ASSUMPTIONS.",
+  "sources": [
+    {"t":"gameplay.tips: Ideal Stat Lines (per-slot lines, roll chances, reroll rules)","u":"https://gameplay.tips/guides/aion-2-ideal-stat-lines-guide.html","c":"src"},
+    {"t":"gameplay.tips: Enhancement Guide (+15 / +20 caps, 5 Amplify levels, 60% at +16)","u":"https://gameplay.tips/guides/aion-2-enhancement-guide-upgrading-your-gear.html","c":"src"},
+    {"t":"mobalytics: Endgame gear (Sync / Bind / Reset / Transfer order)","u":"https://mobalytics.gg/gamebase/guides/aion-2-endgame-gear","c":"src"},
+    {"t":"odealo: Best stats and manastones per class (PvE per class, PvP general)","u":"https://odealo.com/articles/best-stats-manastones-for-every-class-aion-2-guide","c":"src"},
+    {"t":"metabot: Manastone guide (slots per grade, odds, values)","u":"https://metabot.gg/en/aion-2/guides/manastone-guide","c":"src"},
+    {"t":"mein-mmo: Classes at release (roles, weapons)","u":"https://mein-mmo.de/en/aion-2-classes-which-ones-are-available-at-release-and-which-class-is-the-best-for-beginners,1582042/","c":"src"},
+    {"t":"gamerblurb: Gladiator PvE/PvP stats","u":"https://gamerblurb.com/aion-2/aion-2-gladiator-build-guide-pve-pvp-stats","c":"src"}
+  ]
+};
+
+const LS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const SS = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let C = LS('a2.cfg') || structuredClone(DEFAULT);
+let st = LS('a2.state') || {cls:'gladiator', mode:'pve', gear:{}};
+const $ = id => document.getElementById(id);
+
+const cls = () => C.classes.find(c => c.id === st.cls) || C.classes[0];
+const slotLines = s => (s.id === 'bracelet' && cls().bracelet) ? cls().bracelet : s.lines;
+const g = id => (st.gear[id] ||= {grade:'unique', lvl:0, bind:0, lines:[]});
+const maxLvl = gr => (C.grades[gr]?.cap || 15) + (C.amplifyLevels || 0);
+function mult(stat){
+  const m = C.modes[st.mode]?.mult?.[stat] ?? 1;
+  const c = cls()[st.mode]?.[stat] ?? 1;
+  return m * c;
+}
+function val(slot, stat){
+  const L = slotLines(slot), i = L.indexOf(stat);
+  if (i < 0) return 0;
+  return ((L.length - i) / L.length) * mult(stat);
+}
+const allStats = () => [...new Set(C.slots.flatMap(s => s.lines).concat(C.classes.flatMap(c => c.bracelet || [])))].sort();
+
+function controls(){
+  $('classes').innerHTML = C.classes.map(c => `<button data-c="${esc(c.id)}" aria-pressed="${c.id===st.cls}">${esc(c.name)}</button>`).join('');
+  $('modes').innerHTML = Object.entries(C.modes).map(([k,m]) => `<button data-m="${esc(k)}" aria-pressed="${k===st.mode}">${esc(m.label)}</button>`).join('');
+}
+
+function gear(){
+  const opts = ['', ...allStats(), 'Other'];
+  const n = C.linesPerSlot || 4;
+  $('gear').innerHTML = C.slots.map(s => {
+    const x = g(s.id);
+    const lines = Array.from({length:n}, (_, i) => {
+      const v = x.lines[i] || '';
+      const cl = !v ? '' : (val(s, v) > 0 ? 'ok' : 'bad');
+      return `<select class="${cl}" data-s="${esc(s.id)}" data-f="line" data-i="${i}" aria-label="${esc(s.name)} line ${i+1}">${opts.map(o => `<option value="${esc(o)}"${o===v?' selected':''}>${o?esc(o):'(empty line)'}</option>`).join('')}</select>`;
+    }).join('');
+    return `<div class="slot" id="slot-${esc(s.id)}"><h3>${esc(s.name)} <small>max +${maxLvl(x.grade)}</small></h3>
+      <div class="row">
+        <label>Grade<select data-s="${esc(s.id)}" data-f="grade">${Object.entries(C.grades).map(([k,gr]) => `<option value="${esc(k)}"${k===x.grade?' selected':''}>${esc(gr.label)}</option>`).join('')}</select></label>
+      </div>
+      <div class="row">
+        <label>Enhance +<input type="number" min="0" max="${maxLvl(x.grade)}" value="${+x.lvl||0}" data-s="${esc(s.id)}" data-f="lvl"></label>
+        <label>Bind %<input type="number" min="0" max="100" value="${+x.bind||0}" data-s="${esc(s.id)}" data-f="bind"></label>
+      </div>
+      <div class="lines">${lines}</div></div>`;
+  }).join('');
+}
+
+function advise(){
+  // Enhance next
+  const up = C.slots.map(s => {
+    const x = g(s.id), mx = maxLvl(x.grade), lvl = Math.min(+x.lvl || 0, mx);
+    return {s, x, lvl, mx, score: (s.w || 1) * (mx - lvl) / mx};
+  }).filter(o => o.lvl < o.mx).sort((a,b) => b.score - a.score).slice(0,3);
+  $('up').innerHTML = up.length ? up.map(o => {
+    const cap = C.grades[o.x.grade]?.cap || 15;
+    let why = `+${o.lvl} of +${o.mx}, slot weight ${o.s.w}.`;
+    if (o.lvl >= cap) why += ' Past the normal cap: needs Amplify Stones.';
+    if (o.x.grade === 'heroic' && o.lvl === 15) why += ' Success rate soft-resets to 60% at +16 (source: gameplay.tips).';
+    if (o.x.grade === 'unique' && o.lvl >= cap) why += ' Consider moving to Orange gear via Transfer.';
+    return `<li><b>${esc(o.s.name)}</b> → +${o.lvl+1}<span class="why">${esc(why)} <span class="tag t-asm">weights assumed</span></span></li>`;
+  }).join('') : '<li class="empty">Everything is at max. Nice.</li>';
+
+  // Reroll next
+  const rr = [];
+  for (const s of C.slots){
+    const x = g(s.id), L = slotLines(s);
+    const have = x.lines.filter(Boolean);
+    if (!have.length) continue;
+    const missing = L.filter(t => !have.includes(t)).map(t => ({t, v: val(s,t)})).sort((a,b) => b.v - a.v);
+    const best = missing[0];
+    x.lines.forEach((ln, i) => {
+      if (!ln) return;
+      const v = val(s, ln);
+      if (best && best.v > v + 0.15) rr.push({s, ln, i, target: best.t, urg: (s.w || 1) * (best.v - v), kind: v ? 'weak' : 'bad'});
+    });
+    if (!x.lines.some((ln,i) => ln && rr.find(r => r.s===s && r.i===i)) && (+x.bind||0) < 100)
+      rr.push({s, bind:true, urg: 0.05 * (s.w || 1)});
+  }
+  rr.sort((a,b) => b.urg - a.urg);
+  const tag = st.mode === 'pvp' ? '<span class="tag t-asm">PvP weights assumed</span>' : '<span class="tag t-der">class weights derived</span>';
+  $('rr').innerHTML = rr.length ? rr.slice(0,5).map(r => r.bind
+    ? `<li><b>${esc(r.s.name)}</b>: lines look good, <b>Bind</b> next<span class="why">Raise Soul Binding rate (now ${+g(r.s.id).bind||0}%). 100% unlocks an extra line for 2 Philosopher's Stones. <span class="tag t-src">sourced</span></span></li>`
+    : `<li><b>${esc(r.s.name)}</b>: reroll line ${r.i+1} "${esc(r.ln)}"<span class="why">${r.kind==='bad'?'Not a wanted line on this slot.':'Weak for your class/mode.'} Aim for ${esc(r.target)}${C.rollChance[r.target]?` (roll chance ${esc(C.rollChance[r.target])})`:''}. Use Sync with same-grade stones or gear, never a lower grade. ${tag}</span></li>`
+  ).join('') : '<li class="empty">Pick your current Soul Binding lines on the slots to get reroll advice.</li>';
+
+  document.querySelectorAll('.slot').forEach(el => el.classList.remove('hot'));
+  if (up[0]) $('slot-' + up[0].s.id)?.classList.add('hot');
+
+  const c = cls();
+  $('tips').innerHTML = `<p><b>${esc(c.name)}</b>${c.alt?` (${esc(c.alt)})`:''} · ${esc(c.weapon)} · ${esc(c.role)}</p>
+    <p>${esc(c.notes?.[st.mode] || '')}</p>
+    <p class="note">${esc(st.mode==='pvp' ? C.modes.pvp.src : C.classNote)}</p>`;
+}
+
+function render(){ controls(); gear(); advise(); SS('a2.state', st); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c){ st.cls = b.dataset.c; render(); }
+  if (b.dataset.m){ st.mode = b.dataset.m; render(); }
+});
+$('gear').addEventListener('change', e => {
+  const t = e.target, id = t.dataset.s; if (!id) return;
+  const x = g(id), f = t.dataset.f;
+  if (f === 'line') x.lines[+t.dataset.i] = t.value;
+  else if (f === 'grade') x.grade = t.value;
+  else x[f] = Math.max(0, +t.value || 0);
+  render();
+});
+
+$('cfg').value = JSON.stringify(C, null, 2);
+$('apply').onclick = () => {
+  try { const n = JSON.parse($('cfg').value); if (!n.slots || !n.classes) throw Error('needs "slots" and "classes"');
+    C = n; SS('a2.cfg', C); render(); $('msg').textContent = 'Applied and saved in this browser.'; }
+  catch (err) { $('msg').textContent = 'Not applied: ' + err.message; }
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('cfg').value); $('msg').textContent = 'Copied.'; } catch { $('msg').textContent = 'Copy blocked; select the text and copy by hand.'; } };
+$('reset').onclick = () => { C = structuredClone(DEFAULT); try{localStorage.removeItem('a2.cfg')}catch{} $('cfg').value = JSON.stringify(C, null, 2); render(); $('msg').textContent = 'Defaults restored.'; };
+
+$('srcs').innerHTML = C.sources.map(s => `<li><a href="${esc(s.u)}">${esc(s.t)}</a></li>`).join('') +
+  `<li><span class="tag t-src">sourced</span> from the pages above · <span class="tag t-der">derived</span> my mapping of sourced info · <span class="tag t-asm">assumption</span> no source, placeholder to correct</li>`;
+
+// ---- Character import (needs the Netlify proxy at /api/*). Field names of the plaync data are NOT documented;
+// everything below is best-effort matching, and unmatched data is shown under "Raw data".
+const API = '/api/';
+const pick = (o, ks) => { for (const k of ks) if (o && o[k] != null && o[k] !== '') return o[k]; };
+function arrays(o, out = [], d = 0){ if (d > 5 || !o || typeof o !== 'object') return out;
+  if (Array.isArray(o)) { if (o.some(x => x && typeof x === 'object')) out.push(o); o.forEach(x => arrays(x, out, d+1)); }
+  else Object.values(o).forEach(v => arrays(v, out, d+1)); return out; }
+async function api(route, params){
+  const r = await fetch(API + route + '?' + new URLSearchParams(Object.entries(params).filter(([,v]) => v !== '' && v != null)));
+  const b = await r.json().catch(() => ({error: 'no JSON (is the proxy deployed?)'}));
+  if (!r.ok) throw Error(b.error || ('HTTP ' + r.status)); return b;
+}
+const raw = []; const showRaw = () => { $('iraw').value = JSON.stringify(raw, null, 1).slice(0, 200000); };
+const SLOTMAP = [['weapon',/main|weapon|무기/i],['guard',/guard|sub|off.?hand|shield|가더|보조/i],['helmet',/helm|head|머리|투구/i],['cloak',/cloak|cape|망토/i],
+  ['shoulder',/shoulder|견갑|어깨/i],['chest',/chest|torso|body|상의/i],['pants',/pant|leg|하의/i],['gloves',/glove|hand|장갑/i],['shoes',/shoe|boot|foot|feet|신발/i],
+  ['necklace',/neck|목걸이/i],['earring',/ear|귀걸이/i],['ring',/ring|반지/i],['bracelet',/brace|팔찌/i],['brooch',/brooch|브로치/i]];
+function slotOf(it, used){
+  const label = String(pick(it, ['slotName','slotPosName','slotType','slot','categoryName','equipSlot']) ?? '') + ' ' + String(pick(it, ['name','itemName']) ?? '');
+  for (const [id, re] of SLOTMAP) if (re.test(label)) {
+    if (id === 'earring' || id === 'ring') { const a = id + '1', b = id + '2'; const s = used.has(a) ? b : a; used.add(s); return s; }
+    return id; }
+}
+const statNames = () => allStats();
+function linesFrom(detail){
+  const found = [];
+  for (const arr of arrays(detail)) for (const o of arr) {
+    const n = pick(o, ['name','statName','optionName','displayName','text']); if (typeof n !== 'string') continue;
+    const hit = statNames().find(s => n.toLowerCase().includes(s.toLowerCase()));
+    if (hit && !found.includes(hit)) found.push(hit);
+  }
+  return found;
+}
+function gradeOf(it){ const g = String(pick(it, ['grade','itemGrade','gradeName','rarity']) ?? '').toLowerCase();
+  return /epic|hero|orange|legend/.test(g) ? 'heroic' : 'unique'; }
+
+async function loadServers(){
+  try { const b = await api('servers', {}); raw.push({servers: b});
+    const list = arrays(b)[0] || [];
+    $('isrv').innerHTML = '<option value="">Any server</option>' + list.map(x => { const id = pick(x, ['serverId','id']), n = pick(x, ['serverName','name']) ?? id;
+      return id != null ? `<option value="${esc(id)}">${esc(n)}</option>` : ''; }).join('');
+  } catch (e) { $('imsg').textContent = 'Import unavailable here (' + e.message + '). It works on the hosted version with the proxy. Manual entry still works.'; }
+}
+$('imp').addEventListener('submit', async e => {
+  e.preventDefault(); $('ihits').innerHTML = ''; $('imsg').textContent = 'Searching…';
+  try {
+    const b = await api('search', {keyword: $('iname').value.trim(), serverId: $('isrv').value, region: $('ireg').value.trim(), page: 1, size: 10});
+    raw.length = 0; raw.push({search: b}); showRaw();
+    const hits = (arrays(b)[0] || []).map(x => ({id: pick(x, ['characterId','charId','id']), name: pick(x, ['name','characterName','charName']),
+      srv: pick(x, ['serverId']), srvName: pick(x, ['serverName']), cls: pick(x, ['className','classNameEn','pcClassName','job']), lvl: pick(x, ['level','lv']), x})).filter(h => h.id != null);
+    $('imsg').textContent = hits.length ? 'Pick your character:' : 'No character found.';
+    $('ihits').innerHTML = hits.map((h, i) => `<li><button data-h="${i}">${esc(h.name ?? h.id)} · ${esc(h.srvName ?? h.srv ?? '?')} · ${esc(h.cls ?? '')} ${h.lvl ? 'Lv ' + esc(h.lvl) : ''}</button></li>`).join('');
+    $('ihits').onclick = ev => { const b2 = ev.target.closest('button[data-h]'); if (b2) importChar(hits[+b2.dataset.h]); };
+  } catch (err) { $('imsg').textContent = 'Search failed: ' + err.message; }
+});
+async function importChar(h){
+  $('imsg').textContent = 'Loading gear…'; $('ihits').innerHTML = '';
+  const base = {characterId: h.id, serverId: h.srv, region: $('ireg').value.trim()};
+  try {
+    const c = String(h.cls ?? '').toLowerCase(), cm = C.classes.find(k => c && (c.includes(k.id) || (k.alt || '').toLowerCase().includes(c)));
+    if (cm) st.cls = cm.id;
+    const eq = await api('equipment', base); raw.push({equipment: eq});
+    const items = (arrays(eq).find(a => a.some(o => pick(o, ['enchantLevel','slotPos']) != null)) || []);
+    const used = new Set(); let n = 0, ln = 0;
+    for (const it of items) {
+      const sid = slotOf(it, used); if (!sid || !C.slots.find(s => s.id === sid)) continue;
+      const x = g(sid); const enc = +pick(it, ['enchantLevel']) || 0, exc = +pick(it, ['exceedLevel']) || 0;
+      x.lvl = enc + exc; x.grade = gradeOf(it); n++;
+      try { const d = await api('item', {...base, id: pick(it, ['id','itemId']), slotPos: pick(it, ['slotPos']), enchantLevel: enc, exceedLevel: exc});
+        raw.push({[sid]: d}); const L = linesFrom(d); if (L.length) { x.lines = L.slice(0, C.linesPerSlot || 4); ln++; } } catch {}
+    }
+    showRaw(); render();
+    $('imsg').textContent = n ? `Imported ${n} slots (lines matched on ${ln}). Enhance = enchant + exceed level; grade and lines are best-effort, please check.` : 'Got data, but could not match any slot. See Raw data.';
+  } catch (err) { showRaw(); $('imsg').textContent = 'Import failed: ' + err.message; }
+}
+loadServers();
+
+if (!LS('a2.state')) { Object.assign(g('weapon'), {lvl:12, lines:['Attack','Accuracy','Combat Speed','']}); Object.assign(g('chest'), {lvl:9, lines:['Attack','Movement Speed','','']}); }
+render();
+}
+</script>
+</body>
+</html>
