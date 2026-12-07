@@ -84,7 +84,7 @@ a{color:var(--accInk)}
     <aside>
       <div class="card"><h2>Import character</h2>
         <form id="imp" class="imp"><div class="row"><label>Character name<input id="iname" required autocomplete="off"></label></div>
-        <div class="row"><label>Server<select id="isrv"><option value="">Any server</option></select></label><label>Region<input id="ireg" placeholder="optional"></label></div>
+        <div class="row"><label>Region<select id="ireg"><option value="eu">Europe</option><option value="nae">NA East</option><option value="naw">NA West</option><option value="as">Asia</option><option value="la">Latin America</option></select></label><label>Server<select id="isrv"><option value="">Any server</option></select></label></div>
         <div class="btns"><button class="pri" type="submit">Search</button></div></form>
         <ul class="res" id="ihits"></ul><p class="note" id="imsg">Reads public data from the official AION 2 site via this site's proxy. Lines it can't match stay as they were; check them.</p>
         <details><summary class="note">Raw data (for fixing the mapping)</summary><textarea id="iraw" readonly style="min-height:160px"></textarea></details></div>
@@ -323,79 +323,82 @@ $('reset').onclick = () => { C = structuredClone(DEFAULT); try{localStorage.remo
 $('srcs').innerHTML = C.sources.map(s => `<li><a href="${esc(s.u)}">${esc(s.t)}</a></li>`).join('') +
   `<li><span class="tag t-src">sourced</span> from the pages above · <span class="tag t-der">derived</span> my mapping of sourced info · <span class="tag t-asm">assumption</span> no source, placeholder to correct</li>`;
 
-// ---- Character import (needs the Netlify proxy at /api/*). Field names of the plaync data are NOT documented;
-// everything below is best-effort matching, and unmatched data is shown under "Raw data".
+// ---- Character import (needs the Netlify proxy at /api/*). Field names follow community projects that read the same
+// public data (equipment.equipmentList with slotPosName/enchantLevel/exceedLevel; item detail with subStats/soulBindRate).
+// Not documented by NCSoft: unmatched data stays visible under "Raw data".
 const API = '/api/';
 const pick = (o, ks) => { for (const k of ks) if (o && o[k] != null && o[k] !== '') return o[k]; };
+const strip = s => String(s ?? '').replace(/<[^>]*>/g, '');
 function arrays(o, out = [], d = 0){ if (d > 5 || !o || typeof o !== 'object') return out;
   if (Array.isArray(o)) { if (o.some(x => x && typeof x === 'object')) out.push(o); o.forEach(x => arrays(x, out, d+1)); }
   else Object.values(o).forEach(v => arrays(v, out, d+1)); return out; }
 async function api(route, params){
   const r = await fetch(API + route + '?' + new URLSearchParams(Object.entries(params).filter(([,v]) => v !== '' && v != null)));
   const b = await r.json().catch(() => ({error: 'no JSON (is the proxy deployed?)'}));
-  if (!r.ok) throw Error(b.error || ('HTTP ' + r.status)); return b;
+  if (!r.ok) { raw.push({[route + ' failed']: b}); showRaw(); throw Error(b.error || ('HTTP ' + r.status)); } return b;
 }
 const raw = []; const showRaw = () => { $('iraw').value = JSON.stringify(raw, null, 1).slice(0, 200000); };
-const SLOTMAP = [['weapon',/main|weapon|무기/i],['guard',/guard|sub|off.?hand|shield|가더|보조/i],['helmet',/helm|head|머리|투구/i],['cloak',/cloak|cape|망토/i],
-  ['shoulder',/shoulder|견갑|어깨/i],['chest',/chest|torso|body|상의/i],['pants',/pant|leg|하의/i],['gloves',/glove|hand|장갑/i],['shoes',/shoe|boot|foot|feet|신발/i],
-  ['necklace',/neck|목걸이/i],['earring',/ear|귀걸이/i],['ring',/ring|반지/i],['bracelet',/brace|팔찌/i],['brooch',/brooch|브로치/i]];
+const SLOTMAP = [['weapon',/main|weapon/i],['guard',/sub|guard|shield|off.?hand/i],['helmet',/helm|head/i],['cloak',/cloak|cape/i],
+  ['shoulder',/shoulder/i],['chest',/chest|torso|body|armor$/i],['pants',/pant|leg/i],['gloves',/glove|hand/i],['shoes',/shoe|boot|foot|feet/i],
+  ['necklace',/neck/i],['earring',/ear/i],['ring',/ring/i],['bracelet',/brace/i],['brooch',/brooch/i]];
 function slotOf(it, used){
-  const label = String(pick(it, ['slotName','slotPosName','slotType','slot','categoryName','equipSlot']) ?? '') + ' ' + String(pick(it, ['name','itemName']) ?? '');
+  const label = String(pick(it, ['slotPosName','slotName']) ?? '');
   for (const [id, re] of SLOTMAP) if (re.test(label)) {
     if (id === 'earring' || id === 'ring') { const a = id + '1', b = id + '2'; const s = used.has(a) ? b : a; used.add(s); return s; }
-    return id; }
+    if (used.has(id)) return; used.add(id); return id; }
 }
-const statNames = () => allStats();
-function linesFrom(detail){
-  const found = [];
-  for (const arr of arrays(detail)) for (const o of arr) {
-    const n = pick(o, ['name','statName','optionName','displayName','text']); if (typeof n !== 'string') continue;
-    const hit = statNames().find(s => n.toLowerCase().includes(s.toLowerCase()));
-    if (hit && !found.includes(hit)) found.push(hit);
-  }
-  return found;
+function matchStat(n){ n = String(n).toLowerCase(); return allStats().filter(s => n.includes(s.toLowerCase())).sort((a,b) => b.length - a.length)[0]; }
+function linesFrom(d){
+  const subs = Array.isArray(d?.subStats) ? d.subStats : [];
+  return subs.filter(x => !x.added).map(x => matchStat(pick(x, ['name']) ?? '') || 'Other');
 }
-function gradeOf(it){ const g = String(pick(it, ['grade','itemGrade','gradeName','rarity']) ?? '').toLowerCase();
-  return /epic|hero|orange|legend/.test(g) ? 'heroic' : 'unique'; }
-
 async function loadServers(){
-  try { const b = await api('servers', {}); raw.push({servers: b});
-    const list = arrays(b)[0] || [];
+  const region = $('ireg').value;
+  try { const b = await api('servers', {region}); raw.push({servers: b});
+    const list = arrays(b).find(a => a.some(x => pick(x, ['serverId','id']) != null)) || [];
     $('isrv').innerHTML = '<option value="">Any server</option>' + list.map(x => { const id = pick(x, ['serverId','id']), n = pick(x, ['serverName','name']) ?? id;
-      return id != null ? `<option value="${esc(id)}">${esc(n)}</option>` : ''; }).join('');
-  } catch (e) { $('imsg').textContent = 'Import unavailable here (' + e.message + '). It works on the hosted version with the proxy. Manual entry still works.'; }
+      return id != null ? `<option value="${esc(id)}">${esc(strip(n))}</option>` : ''; }).sort((a,b) => a.replace(/<[^>]*>/g,'').localeCompare(b.replace(/<[^>]*>/g,''))).join('');
+    $('imsg').textContent = `${list.length} servers loaded for this region.`;
+  } catch (e) { $('imsg').textContent = 'Import unavailable (' + e.message + '). Manual entry still works.'; }
 }
+$('ireg').addEventListener('change', loadServers);
 $('imp').addEventListener('submit', async e => {
   e.preventDefault(); $('ihits').innerHTML = ''; $('imsg').textContent = 'Searching…';
   try {
-    const b = await api('search', {keyword: $('iname').value.trim(), serverId: $('isrv').value, region: $('ireg').value.trim(), page: 1, size: 10});
-    raw.length = 0; raw.push({search: b}); showRaw();
-    const hits = (arrays(b)[0] || []).map(x => ({id: pick(x, ['characterId','charId','id']), name: pick(x, ['name','characterName','charName']),
-      srv: pick(x, ['serverId']), srvName: pick(x, ['serverName']), cls: pick(x, ['className','classNameEn','pcClassName','job']), lvl: pick(x, ['level','lv']), x})).filter(h => h.id != null);
-    $('imsg').textContent = hits.length ? 'Pick your character:' : 'No character found.';
-    $('ihits').innerHTML = hits.map((h, i) => `<li><button data-h="${i}">${esc(h.name ?? h.id)} · ${esc(h.srvName ?? h.srv ?? '?')} · ${esc(h.cls ?? '')} ${h.lvl ? 'Lv ' + esc(h.lvl) : ''}</button></li>`).join('');
+    raw.length = 0;
+    const b = await api('search', {keyword: $('iname').value.trim(), serverId: $('isrv').value, region: $('ireg').value});
+    raw.push({search: b}); showRaw();
+    const list = arrays(b).find(a => a.some(x => pick(x, ['characterId']) != null)) || [];
+    const hits = list.map(x => { let id = pick(x, ['characterId']); try { id = decodeURIComponent(id); } catch {}
+      return {id, name: strip(pick(x, ['name','characterName'])), srv: pick(x, ['serverId']), srvName: strip(pick(x, ['serverName']) ?? ''), lvl: pick(x, ['level'])}; })
+      .filter(h => h.id);
+    $('imsg').textContent = hits.length ? 'Pick your character:' : 'No character found in this region' + ($('isrv').value ? ' / server.' : '.');
+    $('ihits').innerHTML = hits.map((h, i) => `<li><button data-h="${i}">${esc(h.name || '?')} · ${esc(h.srvName || h.srv || '?')}${h.lvl ? ' · Lv ' + esc(h.lvl) : ''}</button></li>`).join('');
     $('ihits').onclick = ev => { const b2 = ev.target.closest('button[data-h]'); if (b2) importChar(hits[+b2.dataset.h]); };
-  } catch (err) { $('imsg').textContent = 'Search failed: ' + err.message; }
+  } catch (err) { $('imsg').textContent = 'Search failed: ' + err.message + ' (details under Raw data)'; }
 });
 async function importChar(h){
   $('imsg').textContent = 'Loading gear…'; $('ihits').innerHTML = '';
-  const base = {characterId: h.id, serverId: h.srv, region: $('ireg').value.trim()};
+  const base = {characterId: h.id, serverId: h.srv, region: $('ireg').value};
   try {
-    const c = String(h.cls ?? '').toLowerCase(), cm = C.classes.find(k => c && (c.includes(k.id) || (k.alt || '').toLowerCase().includes(c)));
-    if (cm) st.cls = cm.id;
+    try { const info = await api('info', base); raw.push({info});
+      const c = String(pick(info?.profile || {}, ['className','classNameEn']) ?? '').toLowerCase();
+      const cm = c && C.classes.find(k => c.includes(k.id) || c.includes(k.name.toLowerCase()) || (k.alt || '').toLowerCase().includes(c));
+      if (cm) st.cls = cm.id; } catch {}
     const eq = await api('equipment', base); raw.push({equipment: eq});
-    const items = (arrays(eq).find(a => a.some(o => pick(o, ['enchantLevel','slotPos']) != null)) || []);
-    const used = new Set(); let n = 0, ln = 0;
+    const items = eq?.equipment?.equipmentList || arrays(eq).find(a => a.some(o => pick(o, ['slotPos']) != null)) || [];
+    const used = new Set(); let n = 0, ln = 0; const grades = new Set();
     for (const it of items) {
       const sid = slotOf(it, used); if (!sid || !C.slots.find(s => s.id === sid)) continue;
       const x = g(sid); const enc = +pick(it, ['enchantLevel']) || 0, exc = +pick(it, ['exceedLevel']) || 0;
-      x.lvl = enc + exc; x.grade = gradeOf(it); n++;
+      x.lvl = enc + exc; if (x.lvl > (C.grades.unique?.cap || 15)) x.grade = 'heroic'; grades.add(String(it.grade ?? '?')); n++;
       try { const d = await api('item', {...base, id: pick(it, ['id','itemId']), slotPos: pick(it, ['slotPos']), enchantLevel: enc, exceedLevel: exc});
-        raw.push({[sid]: d}); const L = linesFrom(d); if (L.length) { x.lines = L.slice(0, C.linesPerSlot || 4); ln++; } } catch {}
+        raw.push({[sid]: d}); const L = linesFrom(d); if (L.length) { x.lines = L.slice(0, C.linesPerSlot || 4); ln++; }
+        if (d?.soulBindRate != null) x.bind = Math.round(parseFloat(d.soulBindRate) || 0); } catch {}
     }
     showRaw(); render();
-    $('imsg').textContent = n ? `Imported ${n} slots (lines matched on ${ln}). Enhance = enchant + exceed level; grade and lines are best-effort, please check.` : 'Got data, but could not match any slot. See Raw data.';
-  } catch (err) { showRaw(); $('imsg').textContent = 'Import failed: ' + err.message; }
+    $('imsg').textContent = n ? `Imported ${n} slots, lines read on ${ln}. Enhance = enchant + breakthrough. Game grades seen: ${[...grades].join(', ')}; please set Yellow/Orange per slot yourself, the mapping is not confirmed.` : 'Got data, but could not match any slot. Please send me the Raw data.';
+  } catch (err) { showRaw(); $('imsg').textContent = 'Import failed: ' + err.message + ' (details under Raw data)'; }
 }
 loadServers();
 

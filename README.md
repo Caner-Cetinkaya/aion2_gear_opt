@@ -10,7 +10,7 @@ Fan project, not affiliated with NCSOFT.
 ## Deploy on Netlify (free plan)
 1. Netlify → Add new site → Import from Git → pick this repo.
 2. Build settings come from `netlify.toml` (no build command, publish `public`).
-3. Optional environment variables: `AION_LANG` (default `en-us`), `AION_REGION` (default empty).
+3. Optional environment variables: `AION_LOCALE` (default `en-US`), `AION_REGION` (default `eu`; one of eu, nae, naw, as, la).
 4. Open the site, type a character name, Search.
 
 ## Known limits
